@@ -44,7 +44,7 @@ says satellite `"checked": false`.
 | Seasons | 2025 and 2026; FRAP and DINS have no 2026 fires yet, the aircraft layer has only 2026 |
 | Fires after merging | 1,901, of which 514 have two or three agencies behind them |
 | Waiting for a person | 241 pairs, touching 164 fires |
-| Could not be placed | 75 aircraft perimeters and 88 inspected incidents (642 buildings, 2.0%) |
+| Could not be placed | 75 aircraft perimeters and 84 inspected incidents (642 buildings, 2.0%) |
 | Second run | 0 rows added, 0 fires changed |
 
 The sources do disagree. The chosen value is bold; the API returns all of them with source and time.
@@ -71,8 +71,8 @@ The sources do disagree. The chosen value is bold; the API returns all of them w
 
 ### Does sync lose anything?
 
-Six runs of the simulation: 72 phones and 4,238 actions, through a proxy that cut connections before the server (403), cut
-them after it had committed (109) and delivered requests twice (76), while the server was killed 18 times.
+Six runs of the simulation: 72 phones and 4,238 actions, through a proxy that cut connections before the server (403), lost
+the answer after the server had finished (109, 48 of them pushes) and delivered requests twice (76), while the server was killed 18 times.
 **0 actions lost, 0 stored twice, all 72 phones equal to the database.** 1,494 actions met a conflict and were reported as one.
 
 To check the checker, three faults were put in on purpose: no resend protection, a bookmark that skips, no lock on change
@@ -98,7 +98,7 @@ All fires for Los Angeles County: 88 fires, 55 KB compressed.
 - Tombstones and answered actions are kept forever. A real service would expire them.
 - One lock means one writer at a time. Fine for field reports; not measured under heavy load.
 - Satellite checks cover one box around Los Angeles in January 2025. Everywhere else says "not checked", never 0.
-- Evacuation zones are left out: the public layer shows only the present and had 10 zones, none tested here for fire.
+- Evacuation zones are left out: the public layer shows only the present and held 10 zones when checked.
 - Not an official source. For evacuation or safety, use official channels.
 
 ## Privacy
