@@ -12,7 +12,7 @@ from fireledger import db, match
 OUT = Path(__file__).resolve().parents[2] / "reviews" / "labelled_pairs.csv"
 SIZES = {"same": 45, "review": 30, "separate, near": 30, "separate, far": 15}
 COLUMNS = ["a_source", "a_key", "b_source", "b_key", "stratum", "stratum_size", "label", "labelled_by", "confirmed_by", "note",
-           "record_a", "record_b", "km", "days"]
+           "record_a", "record_b", "km", "days", "draft"]
 
 
 def stratum(p: match.Pair) -> str:
@@ -44,7 +44,7 @@ def main() -> None:
         w.writerow(COLUMNS)
         for p, name, size in picked:
             w.writerow([p.a_source, p.a_key, p.b_source, p.b_key, name, size, "", "", "", "",
-                        describe(p.a_name, p.a_acres), describe(p.b_name, p.b_acres), f"{p.km:.1f}", p.days])
+                        describe(p.a_name, p.a_acres), describe(p.b_name, p.b_acres), f"{p.km:.1f}", p.days, ""])
 
 
 if __name__ == "__main__":

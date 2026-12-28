@@ -56,6 +56,25 @@ Change if: a live map matters more than the final record, then the newest flight
 Choice: `reviews/decisions.csv`, under version control, beats the rule. Alternatives: a database table with a screen.
 Reason: readable, can be undone, survives a rebuild. Change if: more than one person reviews.
 
+## The review page is a separate local program (status: proposed)
+Choice: `python -m fireledger.review` on 127.0.0.1:8011 writes the two files. It refuses other host names and anything but JSON, so
+another web page in the same browser cannot write. Alternatives: a page inside the API; editing the CSV by hand.
+Reason: the API has no sign-in, and whoever settles a pair changes what every phone sees.
+Change if: there are real accounts, then reviewers can work in the API.
+
+## A person's answer is binding (status: proposed)
+Choice: "separate" holds even if a third record matches both; "same" may join two records of one agency.
+Alternatives: treat it as one more hint. Reason: otherwise the rule would quietly undo what a person decided.
+A decision about a record that has disappeared is counted in the merge output. Change if: people turn out to be wrong often.
+
+## Growth shows flights only (status: proposed)
+Choice: the aircraft layer also repeats agency outlines (124 of 556, from WFIGS and NIFC) dated by their last edit. They are left out.
+Alternatives: show all. Reason: they would show a size on a day when nobody flew. Change if: those rows gain a mapping time.
+
+## Reported location, not origin (status: proposed)
+Choice: serve the agencies' point as `reported_location`. Alternatives: call it the origin. Reason: it is often the nearest road.
+Change if: an investigated origin is published.
+
 ## PostGIS from the official Postgres image (status: proposed)
 Choice: postgres:17 plus the PostGIS package. Alternatives: postgis/postgis (no arm64 build), a community image.
 Reason: runs on Apple silicon and in CI from one file. Change if: postgis/postgis ships arm64.

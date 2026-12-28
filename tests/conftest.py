@@ -14,12 +14,15 @@ TABLES = "raw_file, source_record, quarantine, fire, fire_fact, fire_member, mat
 
 @pytest.fixture(scope="session")
 def database():
+    url = f"{TEST_URL}_{os.getpid()}"  # two test runs at once do not touch each other
+    name = url.rsplit("/", 1)[1]
     with db.connect(ADMIN) as admin:
-        admin.execute("DROP DATABASE IF EXISTS fireledger_test WITH (FORCE)")
-        admin.execute("CREATE DATABASE fireledger_test")
-    with db.connect(TEST_URL) as conn:
+        admin.execute(f"CREATE DATABASE {name}")
+    with db.connect(url) as conn:
         db.create_schema(conn)
-    return TEST_URL
+    yield url
+    with db.connect(ADMIN) as admin:
+        admin.execute(f"DROP DATABASE {name} WITH (FORCE)")
 
 
 @pytest.fixture
@@ -62,6 +65,7 @@ def wfigs(n=1, name="RIDGE", started="2025-01-08T02:20:00+00:00", acres=101.0, n
     p = {"OBJECTID": n, "GlobalID": f"g{n}", "poly_IRWINID": f"{{0000000{n}-AAAA-4AAA-8AAA-000000000000}}",
          "attr_IncidentName": name, "attr_FireDiscoveryDateTime": ms(started), "poly_GISAcres": acres,
          "attr_IncidentSize": acres, "attr_UniqueFireIdentifier": number, "attr_POOCounty": "Los Angeles",
+         "attr_InitialLongitude": LON - 0.3, "attr_InitialLatitude": LAT,
          "attr_ModifiedOnDateTime_dt": ms("2025-02-02T00:00:00+00:00")}
     return {"properties": p, "geometry": kw.get("geometry", square())}
 
@@ -78,7 +82,7 @@ def dins(key, damage="Destroyed (>50%)"):
     return {"properties": p, "geometry": {"type": "Point", "coordinates": [LON + 0.01, LAT + 0.01]}}
 
 
-def air(key, when, acres, mission="CA-LAC-RIGE-N42Z"):
-    p = {"GlobalID": key, "source": "FIRIS", "poly_DateCurrent": ms(when), "mission": mission, "incident_name": None,
+def air(key, when, acres, mission="CA-LAC-RIGE-N42Z", source="FIRIS"):
+    p = {"GlobalID": key, "source": source, "type": "Heat Perimeter", "poly_DateCurrent": ms(when), "mission": mission, "incident_name": None,
          "incident_number": None, "area_acres": acres}
     return {"properties": p, "geometry": square()}

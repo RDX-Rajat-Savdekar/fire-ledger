@@ -62,6 +62,14 @@ def create_app(url: str = db.URL) -> FastAPI:
     def post_ops(push: wire.Push, conn: Conn):
         return {"results": [sync.apply_op(conn, push.device_id, op) for op in push.ops]}
 
+    @app.get("/v1/fires/{fire_id}/outlines", operation_id="getOutlines", response_model=wire.FlightOutlines,
+             responses={404: {"model": wire.Problem, "description": "No such fire"}})
+    def get_outlines(fire_id: UUID, conn: Conn):
+        found = sync.outlines(conn, fire_id)
+        if found is None:
+            raise HTTPException(404, "no such fire")
+        return {"fire_id": fire_id, "outlines": found}
+
     @app.get("/v1/fires/{fire_id}", operation_id="getFire", response_model=wire.FireDetail, response_model_exclude_unset=True,
              responses={404: {"model": wire.Problem, "description": "No such fire"}})
     def get_fire(fire_id: UUID, conn: Conn):

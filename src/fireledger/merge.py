@@ -18,16 +18,21 @@ PREFER = {
     "name": (("calfire", "wfigs", "frap"), "name the public knows, from CAL FIRE first"),
     "county": (("calfire", "wfigs"), "CAL FIRE lists every county a fire touched"),
     "acres": (("frap", "wfigs", "calfire", "air"), "final mapped area before other maps, maps before estimates"),
+    "reported_location": (("calfire", "wfigs"), "CAL FIRE's point first: federal ones are more often missing or far from the mapped fire"),
     "geom": (("frap", "wfigs", "air", "calfire"), "final mapped outline first; a point only if nothing was mapped"),
 }
 STARTED = "earliest time any agency reported"
 
 
 class Groups:
-    """Union-find that refuses to put two records of one source into one fire."""
+    """Union-find that refuses to put two records of one source into one fire, unless a person says so.
 
-    def __init__(self, items):
+    apart: pairs a person called separate. They stay apart even when a third record matches both.
+    """
+
+    def __init__(self, items, apart=()):
         self.parent = {i: i for i in items}
+        self.apart = list(apart)
         self.sources = {i: {i[0]} for i in items}
 
     def find(self, i):
@@ -36,11 +41,13 @@ class Groups:
             i = self.parent[i]
         return i
 
-    def join(self, a, b) -> bool:
+    def join(self, a, b, person_said_so: bool = False) -> bool:
         a, b = self.find(a), self.find(b)
         if a == b:
             return True
-        if self.sources[a] & self.sources[b]:
+        if not person_said_so and self.sources[a] & self.sources[b]:
+            return False
+        if any({self.find(x), self.find(y)} == {a, b} for x, y in self.apart):
             return False
         self.parent[b] = a
         self.sources[a] |= self.sources[b]
@@ -58,14 +65,16 @@ def judge(pairs: list[match.Pair], people: dict) -> list[list]:
 
 def group(items: list[tuple], judged: list[list]) -> tuple[Groups, dict]:
     """Join the identity sources, then attach flights and inspections. May turn a "same" into "review"."""
-    groups = Groups(items)
+    apart = [((j[0].a_source, j[0].a_key), (j[0].b_source, j[0].b_key)) for j in judged
+             if j[1] == "separate" and j[2].startswith("decided")]
+    groups = Groups(items, [(a, b) for a, b in apart if b[0] in IDENTITY])
     joins = [j for j in judged if j[1] == "same" and j[0].b_source in IDENTITY]
     # Strongest evidence first: a person, then an official id, then the closest pair.
     joins.sort(key=lambda j: (not j[2].startswith("decided"), "same name" in j[2], j[0].km, j[0].a_key, j[0].b_key))
     for j in joins:
         p = j[0]
-        if not groups.join((p.a_source, p.a_key), (p.b_source, p.b_key)):
-            j[1], j[2] = "review", f"would put two records of one source into one fire ({j[2]})"
+        if not groups.join((p.a_source, p.a_key), (p.b_source, p.b_key), j[2].startswith("decided")):
+            j[1], j[2] = "review", f"would join records that must stay apart ({j[2]})"
 
     attached = defaultdict(list)
     for j in judged:
@@ -73,8 +82,10 @@ def group(items: list[tuple], judged: list[list]) -> tuple[Groups, dict]:
             attached[j[0].b_source, j[0].b_key].append(j)
     home = {}
     for item, links in attached.items():
-        by_id = [j for j in links if "same name" not in j[2]] or links
+        # A person's answer first, then official ids, then names.
+        by_id = [j for j in links if j[2].startswith("decided")] or [j for j in links if "same name" not in j[2]] or links
         fires = {groups.find((j[0].a_source, j[0].a_key)) for j in by_id}
+        fires -= {groups.find(a) for a, b in apart if b == item}
         if len(fires) == 1:
             home[item] = fires.pop()
         for j in links:
@@ -131,7 +142,8 @@ def merge(conn: psycopg.Connection) -> dict:
         pairs = match.candidate_pairs(conn)
         items = [tuple(r) for r in conn.execute("SELECT source, key FROM item WHERE source = ANY(%s) ORDER BY 1, 2",
                                                 (list(IDENTITY),))]
-        judged = judge(pairs, match.human_decisions())
+        people = match.human_decisions()
+        judged = judge(pairs, people)
         groups, home = group(items, judged)
 
         clusters = defaultdict(list)
@@ -151,6 +163,9 @@ def merge(conn: psycopg.Connection) -> dict:
         loose = dict(conn.execute("""
             SELECT 'unplaced ' || source, count(*) FROM item WHERE source IN ('air', 'dins') AND NOT EXISTS (
                 SELECT FROM fire_member f WHERE (f.source, f.source_key) = (item.source, item.key)) GROUP BY 1"""))
+        # A decision about a record that no longer exists has no effect; that should not pass unnoticed.
+        unused = len(people.keys() - {(p.a_source, p.a_key, p.b_source, p.b_key) for p in pairs})
+        loose |= {"decisions without a pair": unused} if unused else {}
     verdicts = Counter(v for _, v, _ in judged)
     return {"fires": len(clusters), "compared": len(judged), **verdicts, **changed, **loose, "seconds": round(time.time() - began, 1)}
 
@@ -178,16 +193,19 @@ def _write(conn, member, doubtful, judged) -> None:
     cur = conn.cursor(row_factory=psycopg.rows.dict_row)
     for r in cur.execute("""
             SELECT m.fire_id, s.id, s.source, s.name, s.started_at, s.started_on, s.acres, s.county, s.reported_at,
-                   s.id AS geom
+                   s.id AS geom,
+                   CASE s.source WHEN 'calfire' THEN round(ST_X(s.geom)::numeric, 5) || ' ' || round(ST_Y(s.geom)::numeric, 5)
+                        WHEN 'wfigs' THEN (s.original->>'attr_InitialLongitude') || ' ' || (s.original->>'attr_InitialLatitude')
+                   END AS reported_location
             FROM m JOIN source_record s USING (source, source_key) WHERE s.is_current AND s.source <> 'dins'"""):
         records[r["fire_id"]].append(r)
     conn.execute("""CREATE TEMP TABLE f (id uuid PRIMARY KEY, name text, started_at timestamptz, started_on date,
-                    acres float8, county text, geom_record bigint) ON COMMIT DROP""")
+                    acres float8, county text, reported_location text, geom_record bigint) ON COMMIT DROP""")
     conn.execute("CREATE TEMP TABLE fact (LIKE fire_fact) ON COMMIT DROP")
     facts, fires = [], []
     for fire_id, rs in records.items():
         won = {}
-        for field in ("name", "started_at", "acres", "county", "geom"):
+        for field in ("name", "started_at", "acres", "county", "reported_location", "geom"):
             winner, why = choose(field, rs)
             won[field] = winner
             for r in rs:
@@ -198,7 +216,8 @@ def _write(conn, member, doubtful, judged) -> None:
         get = lambda k: won[k] and won[k][k]
         day = won["started_at"]["started_on"] if won["started_at"] else min(
             (r["started_on"] for r in rs if r["started_on"]), default=None)
-        fires.append((fire_id, get("name"), get("started_at"), day, get("acres"), get("county"), get("geom")))
+        fires.append((fire_id, get("name"), get("started_at"), day, get("acres"), get("county"), get("reported_location"),
+                      get("geom")))
     with conn.cursor().copy("COPY f FROM STDIN") as copy:
         for row in fires:
             copy.write_row(row)
@@ -228,6 +247,7 @@ def _publish(conn) -> dict:
                  AND ST_DWithin(ST_Transform(v.geom, 3310), ST_Transform(g.geom, 3310), 1000)
             GROUP BY f.id)
         SELECT f.id, f.name, f.started_on, f.started_at, f.acres, f.county,
+               ST_GeomFromText('POINT(' || f.reported_location || ')', 4326) AS reported_location,
                CASE WHEN d.counts IS NULL THEN '{"checked": false}'::jsonb
                     ELSE jsonb_build_object('checked', true, 'buildings', d.counts) END AS damage,
                CASE WHEN s.id IS NULL THEN '{"checked": false}'::jsonb
@@ -238,17 +258,19 @@ def _publish(conn) -> dict:
         FROM f JOIN source_record g ON g.id = f.geom_record
         LEFT JOIN damage d ON d.fire_id = f.id LEFT JOIN seen s ON s.id = f.id""")
     written = conn.execute("""
-        INSERT INTO fire AS old (id, name, started_on, started_at, acres, county, damage, satellite, needs_review, geom)
-        SELECT id, name, started_on, started_at, acres, county, damage, satellite, needs_review, geom FROM next n
+        INSERT INTO fire AS old (id, name, started_on, started_at, acres, county, damage, satellite, needs_review, reported_location, geom)
+        SELECT id, name, started_on, started_at, acres, county, damage, satellite, needs_review, reported_location, geom FROM next n
         WHERE NOT EXISTS (SELECT FROM fire o WHERE o.id = n.id AND NOT o.deleted
             AND (o.name, o.started_on, o.started_at, o.acres, o.county, o.damage, o.satellite, o.needs_review)
                 IS NOT DISTINCT FROM
                 (n.name, n.started_on, n.started_at, n.acres, n.county, n.damage, n.satellite, n.needs_review)
+            AND ST_AsBinary(o.reported_location) IS NOT DISTINCT FROM ST_AsBinary(n.reported_location)
             AND ST_AsBinary(o.geom) = ST_AsBinary(n.geom))
         ON CONFLICT (id) DO UPDATE SET
-            (name, started_on, started_at, acres, county, damage, satellite, needs_review, geom, deleted) =
+            (name, started_on, started_at, acres, county, damage, satellite, needs_review, reported_location, geom,
+             deleted) =
             (EXCLUDED.name, EXCLUDED.started_on, EXCLUDED.started_at, EXCLUDED.acres, EXCLUDED.county, EXCLUDED.damage,
-             EXCLUDED.satellite, EXCLUDED.needs_review, EXCLUDED.geom, false)""").rowcount
+             EXCLUDED.satellite, EXCLUDED.needs_review, EXCLUDED.reported_location, EXCLUDED.geom, false)""").rowcount
     removed = conn.execute("""UPDATE fire SET deleted = true
                               WHERE NOT deleted AND id NOT IN (SELECT id FROM next)""").rowcount
     conn.execute("""TRUNCATE fire_fact, fire_member;
