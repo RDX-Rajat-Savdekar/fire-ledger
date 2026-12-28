@@ -49,6 +49,7 @@ SELECT p.kind, p.id, p.seq, (p.deleted OR NOT ST_Intersects(p.geom, p.box)) AS g
        CASE p.kind
        WHEN 'fire' THEN (SELECT jsonb_build_object('name', name, 'started_on', started_on, 'started_at', started_at,
             'acres', acres, 'county', county, 'damage', damage, 'satellite', satellite, 'needs_review', needs_review,
+            'reported_location', ST_AsGeoJSON(reported_location, 5)::jsonb,
             'changed_at', changed_at) FROM fire WHERE id = p.id)
        ELSE (SELECT jsonb_build_object('version', version, 'note', note, 'status', status, 'device_id', device_id,
             'device_time', device_time, 'changed_at', changed_at) FROM report WHERE id = p.id) END AS data,
@@ -187,7 +188,7 @@ def fire_detail(conn: psycopg.Connection, fire_id: UUID) -> dict | None:
     with conn.transaction(), conn.cursor(row_factory=dict_row) as cur:
         cur.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
         fire = cur.execute("SELECT id, name, started_on, started_at, acres, county, damage, satellite, needs_review,"
-                           " deleted, changed_at FROM fire WHERE id = %s", (fire_id,)).fetchone()
+                           " ST_AsGeoJSON(reported_location, 5)::jsonb AS reported_location, deleted, changed_at FROM fire WHERE id = %s", (fire_id,)).fetchone()
         if not fire:
             return None
         facts = cur.execute("""
@@ -200,3 +201,23 @@ def fire_detail(conn: psycopg.Connection, fire_id: UUID) -> dict | None:
                                                    OR (m.source, m.source_key) = (d.b_source, d.b_key))
             WHERE d.verdict = 'review'""", (fire_id,)).fetchall()
     return fire | {"facts": facts, "needs_a_person": questions}
+
+
+def outlines(conn: psycopg.Connection, fire_id: UUID) -> list[dict] | None:
+    """How the fire grew, seen from aircraft, oldest first. None if there is no such fire.
+
+    The aircraft layer also repeats agency outlines (WFIGS, NIFC) stamped with their last edit, months later in some cases.
+    Those are left out: they would show the fire at a size on a day when nobody saw it.
+    """
+    with conn.transaction(), conn.cursor(row_factory=dict_row) as cur:
+        cur.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+        if not cur.execute("SELECT 1 FROM fire WHERE id = %s", (fire_id,)).fetchone():
+            return None
+        return cur.execute("""
+            SELECT s.reported_at AS seen_at, s.acres, s.original->>'source' AS source,
+                   ST_AsGeoJSON(ST_Transform(ST_SimplifyPreserveTopology(ST_Transform(s.geom, 3310), 10), 4326), 5)::jsonb
+                       AS geometry
+            FROM fire_member m JOIN source_record s ON (s.source, s.source_key) = (m.source, m.source_key) AND s.is_current
+            WHERE m.fire_id = %s AND m.source = 'air' AND s.reported_at IS NOT NULL
+              AND s.original->>'source' NOT IN ('WFIGS', 'NIFC') AND s.original->>'type' = 'Heat Perimeter'
+            ORDER BY s.reported_at, s.id""", (fire_id,)).fetchall()

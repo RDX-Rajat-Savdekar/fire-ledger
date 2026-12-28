@@ -28,6 +28,7 @@ uv sync
 uv run python -m fireledger.fetch       # about 78 MB from public servers
 uv run python -m fireledger.load        # clean rows into PostGIS
 uv run python -m fireledger.merge       # one record per fire
+uv run python -m fireledger.review      # settle doubtful pairs on a map: http://127.0.0.1:8011
 uv run python -m fireledger.evaluate    # how often is the matching right?
 uv run python -m fireledger.simulate    # phones on a bad network
 uv run pytest -q                        # needs only the database, no downloads
@@ -55,6 +56,24 @@ The sources do disagree. The chosen value is bold; the API returns all of them w
 | Palisades, acres | 23,448 | **23,449** | 23,448 |
 | Kenneth, acres | 1,052 | **1,012** | 999 |
 
+### How a fire grew
+
+`GET /v1/fires/{id}/outlines` returns the aircraft outlines of one fire, oldest first. 160 fires have at least one and 58 have two
+or more. All are from 2026.
+
+| Bouquet Fire, October 2026 (UTC) | Acres | Flown for |
+|---|---|---|
+| 3 Oct 23:49 | 710 | USFS |
+| 4 Oct 00:26 | 843 | USFS |
+| 4 Oct 04:09 | 1,048 | FIRIS |
+| 4 Oct 23:37 | 1,040 | USFS |
+
+An outline can shrink, because each flight maps again from scratch. The numbers are shown as published, not smoothed.
+
+Each fire also has `reported_location`, the point an agency gave (1,695 of 1,901 fires). It is where the fire was reported,
+often a road junction, not where investigators say it began. CAL FIRE's point is used first: the federal one is missing in 53 of 887
+records and more than 5 km from the mapped fire in 83.
+
 ### Is the matching right?
 
 | Test | Merged correctly | True pairs merged automatically | Merged or sent to review |
@@ -66,14 +85,14 @@ The sources do disagree. The chosen value is bold; the API returns all of them w
 - 45 of 45 still allows a true rate as low as 92% (95% interval). Weighted back to all 1,870 CAL FIRE pairs, about 90% of
   true pairs merge automatically and 0.6% are missed silently.
 - **Limits of the second test:** the labels were drafted by Claude, which also wrote the rule, and are **not yet confirmed by
-  a person**. 8 more pairs were "unsure" and left out. The rule was written after looking at the same two seasons, so
-  a new season could score lower.
+  a person**. The review page has a second job for that, which hides the draft label until you answer. 8 more pairs were
+  "unsure" and left out. The rule was written after looking at the same two seasons, so a new season could score lower.
 
 ### Does sync lose anything?
 
-Six runs of the simulation: 72 phones and 3,911 actions, through a proxy that cut connections before the server (358), lost
-the answer after the server had finished (34, 20 of them pushes) and delivered requests twice (14), while the server was killed 18 times.
-**0 actions lost, 0 stored twice, all 72 phones equal to the database.** 810 actions met a conflict and were reported as one.
+Six runs of the simulation: 72 phones and 4,120 actions, through a proxy that cut connections before the server (383), lost
+the answer after the server had finished (66, 32 of them pushes) and delivered requests twice (45), while the server was killed 18 times.
+**0 actions lost, 0 stored twice, all 72 phones equal to the database.** 1,272 actions met a conflict and were reported as one.
 
 To check the checker, three faults were put in on purpose: no resend protection, a bookmark that skips, no lock on change
 numbers. The simulation caught the first two in 2 of 2 runs each and the third in 1 of 2, so the lock also has its own test
@@ -99,6 +118,7 @@ All fires for Los Angeles County: 88 fires, 55 KB compressed.
   this computer only. Real accounts must come before any deploy.
 - There is no phone app yet, only a simulated one. No photos, no push alerts, no background sync.
 - Tombstones and answered actions are kept forever. A real service would expire them.
+- The review page writes files in this folder, for one person at this computer. It is not part of the API or the container.
 - One lock means one writer at a time. Fine for field reports; not measured under heavy load.
 - Satellite checks cover one box around Los Angeles in January 2025. Everywhere else says "not checked", never 0.
 - Evacuation zones are left out: the public layer shows only the present and held 10 zones when checked.

@@ -85,6 +85,9 @@ CREATE TABLE IF NOT EXISTS fire (
     seen_area  geometry(Geometry, 4326) NOT NULL
 );
 
+-- Where agencies say it was reported, often the nearest road junction. Added later, so existing databases get it too.
+ALTER TABLE fire ADD COLUMN IF NOT EXISTS reported_location geometry(Point, 4326);
+
 -- Every value any source gave, the chosen one and the ones that lost, with source and time.
 CREATE TABLE IF NOT EXISTS fire_fact (
     fire_id     uuid   NOT NULL REFERENCES fire,
