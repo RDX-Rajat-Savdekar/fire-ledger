@@ -67,3 +67,5 @@ Loading the real data, how sync works, all numbers and limits: [docs/DETAILS.md]
 Every choice with its alternatives: [DECISIONS.md](DECISIONS.md).
 
 **Not an official source, not for safety decisions.** There is no sign-in, so it runs on one computer only, and the app was tried only in the simulator.
+
+My code is under the [MIT licence](LICENSE). Libraries, map data and the agencies' records keep their own terms.
