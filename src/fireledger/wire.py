@@ -136,5 +136,59 @@ class FireDetail(FireFields):
     needs_a_person: list[OpenQuestion]
 
 
+class Layer(BaseModel):
+    name: Literal["ffwi", "gust_ms", "wind_ms", "rh", "temp_c", "wind_from_deg"]
+    unit: str
+    label: str
+    meaning: str
+    values: list[list[float | None]] = Field(description="values[hour][point]. null: missing, never zero")
+
+
+class RiskGrid(BaseModel):
+    """Forecast weather for every 1 km square and hour. Not a prediction that a fire will start."""
+    source: str
+    times: list[Time]
+    issued: list[Time | None] = Field(description="When the forecast for each hour was made")
+    corners: list[float] = Field(description="longitude, latitude, longitude, latitude, ...")
+    cell_ids: list[int]
+    cell_corners: list[int] = Field(description="Four places in the list of corners for each square, in order around it")
+    cell_points: list[int] = Field(description="Which 3 km forecast point each square uses")
+    layers: list[Layer]
+
+
+class Outline(BaseModel):
+    kind: Literal["reached", "half"] = Field(description="reached: nearly all runs (9 in 10) burned it during this hour and not "
+                                             "before. half: at least half of the runs burned it by this hour")
+    hour: int = Field(description="Hours after the start, from 1")
+    geometry: Geometry
+
+
+class SpreadRun(BaseModel):
+    fire_id: UUID = Field(description="The same id as in /v1/changes, where the mapped outline is")
+    name: str
+    start: Time
+    lon: float
+    lat: float
+    hours: int
+    runs: int
+    issued: list[Time]
+    nearly_all_ha: list[float] = Field(description="Total area by the end of each hour")
+    half_ha: list[float]
+    warnings: list[str]
+    outlines: list[Outline]
+
+
+class NotSimulated(BaseModel):
+    fire_id: UUID
+    name: str
+    reason: str
+
+
+class SpreadRuns(BaseModel):
+    source: str
+    runs: list[SpreadRun]
+    not_simulated: list[NotSimulated] = Field(description="Fires that were tried and refused, with the reason")
+
+
 class Problem(BaseModel):
     detail: str

@@ -148,3 +148,11 @@ BEGIN
                         FOR EACH ROW EXECUTE FUNCTION stamp_change()', t);
     END LOOP;
 END $$;
+
+-- Finished documents copied from firerisk-la (weather grid, fire spread). Read whole, replaced whole.
+CREATE TABLE IF NOT EXISTS published (
+    name        text PRIMARY KEY,
+    etag        text NOT NULL,          -- checksum of body: a phone that has it gets 304 and downloads nothing
+    body        text NOT NULL,
+    imported_at timestamptz NOT NULL DEFAULT now()
+);

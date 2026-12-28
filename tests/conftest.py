@@ -9,7 +9,7 @@ from fireledger import db, fetch, match
 
 ADMIN = os.environ.get("DATABASE_URL", db.URL)
 TEST_URL = ADMIN.rsplit("/", 1)[0] + "/fireledger_test"
-TABLES = "raw_file, source_record, quarantine, fire, fire_fact, fire_member, match_decision, report, applied_op"
+TABLES = "raw_file, source_record, quarantine, fire, fire_fact, fire_member, match_decision, report, applied_op, published"
 
 
 @pytest.fixture(scope="session")
