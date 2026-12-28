@@ -164,7 +164,7 @@ def update_fires(stop: threading.Event, seed: int, done: Counter) -> None:
                     if len(ids) < 10 or rng.random() < 0.4:
                         ids.append(uuid4())
                         conn.execute("""INSERT INTO fire (id, name, damage, satellite, needs_review, geom) VALUES
-                            (%s, 'fire', '{}', '{}', false, ST_SetSRID(ST_MakePoint(%s, %s), 4326))""", (ids[-1], *point))
+                            (%s, 'fire', '{"checked": false}', '{"checked": false}', false, ST_SetSRID(ST_MakePoint(%s, %s), 4326))""", (ids[-1], *point))
                     elif rng.random() < 0.7:  # a better outline moves it, perhaps out of a phone's area
                         conn.execute("UPDATE fire SET acres = %s, geom = ST_SetSRID(ST_MakePoint(%s, %s), 4326) WHERE id = %s",
                                      (rng.random(), *point, rng.choice(ids)))

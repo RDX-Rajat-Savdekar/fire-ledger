@@ -33,6 +33,10 @@ def push(api, *ops, device="phone-1"):
     return r.json()["results"]
 
 
+def rows(page):
+    return page["fires"] + page["reports"]
+
+
 def pull(api, cursor=None, bbox=HERE, limit=200):
     r = api.get("/v1/changes", params={"bbox": bbox, "limit": limit} | ({"cursor": cursor} if cursor else {}))
     assert r.status_code == 200, r.text
@@ -42,7 +46,7 @@ def pull(api, cursor=None, bbox=HERE, limit=200):
 def add_fire(conn, name="Ridge", lon=-118.5, lat=34.1):
     fire_id = uuid4()
     conn.execute("""INSERT INTO fire (id, name, damage, satellite, needs_review, geom)
-                    VALUES (%s, %s, '{}', '{}', false, ST_SetSRID(ST_MakePoint(%s, %s), 4326))""", (fire_id, name, lon, lat))
+                    VALUES (%s, %s, '{"checked": false}', '{"checked": false}', false, ST_SetSRID(ST_MakePoint(%s, %s), 4326))""", (fire_id, name, lon, lat))
     return fire_id
 
 
@@ -108,11 +112,11 @@ def test_pull_returns_only_the_area_and_only_what_is_new(api, conn):
     add_fire(conn)
     add_fire(conn, "Far", -121.5, 37.5)
     first = pull(api)
-    assert [i["name"] for i in first["items"]] == ["Ridge"]
-    assert pull(api, first["cursor"])["items"] == []
+    assert [i["name"] for i in rows(first)] == ["Ridge"]
+    assert rows(pull(api, first["cursor"])) == []
     push(api, create("new"))
-    assert [i["note"] for i in pull(api, first["cursor"])["items"]] == ["new"]
-    assert [i["name"] for i in pull(api, bbox=ELSEWHERE)["items"]] == ["Far"]
+    assert [i["note"] for i in pull(api, first["cursor"])["reports"]] == ["new"]
+    assert [i["name"] for i in pull(api, bbox=ELSEWHERE)["fires"]] == ["Far"]
 
 
 def test_small_pages_add_up_to_everything(api, conn):
@@ -120,7 +124,7 @@ def test_small_pages_add_up_to_everything(api, conn):
     got, cursor, more = [], None, True
     while more:
         page = pull(api, cursor, limit=3)
-        got += [i["id"] for i in page["items"]]
+        got += [i["id"] for i in page["fires"]]
         cursor, more = page["cursor"], page["more"]
     assert len(got) == 7 and set(got) == ids
 
@@ -131,8 +135,8 @@ def test_deleted_and_moved_away_rows_are_removed_from_the_phone(api, conn):
     conn.execute("UPDATE fire SET deleted = true WHERE id = %s", (gone,))
     conn.execute("UPDATE fire SET geom = ST_SetSRID(ST_MakePoint(-121.5, 37.5), 4326) WHERE id = %s", (moved,))
     conn.execute("UPDATE fire SET geom = ST_SetSRID(ST_MakePoint(-121.6, 37.6), 4326) WHERE id = %s", (moved,))
-    assert {(i["id"], i["action"]) for i in pull(api, cursor)["items"]} == {(str(gone), "remove"), (str(moved), "remove")}
-    assert pull(api)["items"] == []
+    assert {i["id"] for i in pull(api, cursor)["removed"]} == {str(gone), str(moved)}
+    assert rows(pull(api)) == [] and pull(api)["removed"] == []
 
 
 def test_a_cursor_for_another_area_or_database_is_refused(api, conn):
@@ -161,7 +165,7 @@ def _late_commit(conn, database):
     a.close()
     b.join()
     second = sync.changes(conn, BOX, first["cursor"], 100)
-    return b_waited, sorted(i["name"] for i in first["items"] + second["items"])
+    return b_waited, sorted(i["name"] for i in rows(first) + rows(second))
 
 
 def _add(database, name):
@@ -188,9 +192,33 @@ def test_fire_detail_shows_who_said_what(api, conn, save, tmp_path):
     from fireledger import load, merge
     save("calfire-2025", [calfire()]), save("wfigs-2025", [wfigs()]), save("frap-2025", [frap()])
     load.load_all(conn, tmp_path), merge.merge(conn)
-    [fire] = pull(api)["items"]
+    [fire] = pull(api)["fires"]
     detail = api.get(f"/v1/fires/{fire['id']}").json()
     acres = [(f["source"], f["value"], f["chosen"]) for f in detail["facts"] if f["field"] == "acres"]
     assert acres == [("frap", "102.0", True), ("calfire", "100.0", False), ("wfigs", "101.0", False)]
     assert all(f["fetched_at"] and f["url"] for f in detail["facts"])
     assert api.get(f"/v1/fires/{uuid4()}").status_code == 404
+
+
+# ---------- what a typed client relies on ----------
+def test_the_schema_describes_every_answer_and_action(api):
+    spec = api.get("/openapi.json").json()
+    shapes = spec["components"]["schemas"]
+    for path, method in (("/v1/changes", "get"), ("/v1/ops", "post"), ("/v1/fires/{fire_id}", "get")):
+        assert "$ref" in spec["paths"][path][method]["responses"]["200"]["content"]["application/json"]["schema"]
+    action = shapes["Push"]["properties"]["ops"]["items"]
+    assert set(action["discriminator"]["mapping"]) == {"create", "edit", "delete"}
+    assert all(ref.split("/")[-1] in shapes for ref in action["discriminator"]["mapping"].values())
+    assert "410" in spec["paths"]["/v1/changes"]["get"]["responses"]
+
+
+def test_times_are_utc_whole_seconds_with_a_z(api):
+    push(api, create(device_time="2026-12-27T02:00:00.123456-08:00"))
+    page = pull(api)
+    assert page["reports"][0]["device_time"] == "2026-12-27T10:00:00Z"
+    for t in (page["server_time"], page["reports"][0]["changed_at"]):
+        assert len(t) == 20 and t.endswith("Z")
+
+
+def test_an_action_with_a_nonsense_id_still_gets_an_answer(api):
+    assert push(api, {"op_id": 7, "type": "create"})[0]["op_id"] is None

@@ -11,15 +11,8 @@ from uuid import UUID
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.gzip import GZipMiddleware
 from psycopg_pool import ConnectionPool
-from pydantic import BaseModel, Field
 
-from fireledger import db, sync
-
-
-class Push(BaseModel):
-    device_id: str = Field(min_length=1, max_length=64, pattern=r"^[\w-]+$")
-    # Loose on purpose: one bad action is answered "rejected" and must not block the others behind it.
-    ops: list[dict] = Field(min_length=1, max_length=100)
+from fireledger import db, sync, wire
 
 
 def area(bbox: Annotated[str, Query(description="west,south,east,north in degrees", examples=["-119,33.6,-117.6,34.9"])]) -> sync.Bbox:
@@ -37,7 +30,7 @@ def create_app(url: str = db.URL) -> FastAPI:
     async def life(app: FastAPI):
         with db.connect(url) as conn:
             db.create_schema(conn)
-        with ConnectionPool(url, min_size=2, max_size=10, kwargs={"autocommit": True},
+        with ConnectionPool(url, min_size=2, max_size=10, kwargs=db.OPTIONS,
                             check=ConnectionPool.check_connection) as pool:
             app.state.pool = pool
             yield
@@ -51,12 +44,13 @@ def create_app(url: str = db.URL) -> FastAPI:
 
     Conn = Annotated[object, Depends(database)]
 
-    @app.get("/health")
+    @app.get("/health", operation_id="health")
     def health(conn: Conn):
         conn.execute("SELECT 1")
         return {"ok": True}
 
-    @app.get("/v1/changes")
+    @app.get("/v1/changes", operation_id="getChanges", response_model=wire.Changes, response_model_exclude_unset=True,
+             responses={410: {"model": wire.Problem, "description": "Forget the cursor and start again. Keep the outbox."}})
     def get_changes(conn: Conn, bbox: Annotated[sync.Bbox, Depends(area)], cursor: str | None = None,
                     limit: Annotated[int, Query(ge=1, le=1000)] = 200):
         try:
@@ -64,11 +58,12 @@ def create_app(url: str = db.URL) -> FastAPI:
         except sync.StartAgain as e:
             raise HTTPException(410, f"start again without a cursor: {e}") from None
 
-    @app.post("/v1/ops")
-    def post_ops(push: Push, conn: Conn):
+    @app.post("/v1/ops", operation_id="pushOps", response_model=wire.PushResult, response_model_exclude_unset=True)
+    def post_ops(push: wire.Push, conn: Conn):
         return {"results": [sync.apply_op(conn, push.device_id, op) for op in push.ops]}
 
-    @app.get("/v1/fires/{fire_id}")
+    @app.get("/v1/fires/{fire_id}", operation_id="getFire", response_model=wire.FireDetail, response_model_exclude_unset=True,
+             responses={404: {"model": wire.Problem, "description": "No such fire"}})
     def get_fire(fire_id: UUID, conn: Conn):
         fire = sync.fire_detail(conn, fire_id)
         if not fire:

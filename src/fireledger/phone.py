@@ -86,12 +86,12 @@ class Phone:
             page = r.json()
             # Data and bookmark move together. A crash between them would skip or repeat a page.
             self.db.execute("BEGIN IMMEDIATE")
-            for i in page["items"]:
-                if i["action"] == "put":
+            for kind in ("fire", "report"):
+                for i in page[kind + "s"]:
                     self.db.execute("INSERT OR REPLACE INTO item VALUES (?, ?, ?, ?)",
-                                    (i["kind"], i["id"], i.get("version"), json.dumps(i)))
-                else:
-                    self.db.execute("DELETE FROM item WHERE kind = ? AND id = ?", (i["kind"], i["id"]))
+                                    (kind, i["id"], i.get("version"), json.dumps(i)))
+            for i in page["removed"]:
+                self.db.execute("DELETE FROM item WHERE kind = ? AND id = ?", (i["kind"], i["id"]))
             self.db.execute("UPDATE meta SET cursor = ?", (page["cursor"],))
             self.db.execute("COMMIT")
             more = page["more"]

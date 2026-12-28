@@ -69,13 +69,14 @@ def changes(conn: psycopg.Connection, bbox: Bbox, cursor: str | None, limit: int
     more = len(rows) > limit
     rows = rows[:limit]
     seq = rows[-1]["seq"] if more else max(newest["seq"], since)
-    items = []
+    # A row appears once per page, in its newest state, so the three lists can be stored in any order.
+    out = {"fires": [], "reports": [], "removed": []}
     for r in rows:
         if not r["gone"]:
-            items.append({"kind": r["kind"], "id": r["id"], "action": "put", "geometry": r["geometry"], **r["data"]})
+            out[r["kind"] + "s"].append({"id": r["id"], "geometry": r["geometry"], **r["data"]})
         elif since:  # an empty phone has nothing to remove
-            items.append({"kind": r["kind"], "id": r["id"], "action": "remove"})
-    return {"items": items, "cursor": f"{epoch.hex}.{_area_tag(bbox)}.{seq}", "more": more, "server_time": newest["now"]}
+            out["removed"].append({"kind": r["kind"], "id": r["id"]})
+    return {**out, "cursor": f"{epoch.hex}.{_area_tag(bbox)}.{seq}", "more": more, "server_time": newest["now"]}
 
 
 # ---------- push ----------
@@ -139,9 +140,9 @@ def apply_op(conn: psycopg.Connection, device_id: str, raw: object) -> dict:
     rejected  it can never be accepted; show it to the person
     """
     op = parse(raw)
-    op_id = raw.get("op_id") if isinstance(raw, dict) else None
     if isinstance(op, str):
-        return {"op_id": op_id, "result": "rejected", "reason": op}
+        op_id = raw.get("op_id") if isinstance(raw, dict) else None
+        return {"op_id": op_id if isinstance(op_id, str) else None, "result": "rejected", "reason": op}
     body = op.model_dump(mode="json") | {"device_id": device_id}
     with conn.transaction():
         # Two copies of one action can arrive together. The second waits here until the first is decided.

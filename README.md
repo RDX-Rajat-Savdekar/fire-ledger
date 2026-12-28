@@ -71,9 +71,9 @@ The sources do disagree. The chosen value is bold; the API returns all of them w
 
 ### Does sync lose anything?
 
-Six runs of the simulation: 72 phones and 4,238 actions, through a proxy that cut connections before the server (403), lost
-the answer after the server had finished (109, 48 of them pushes) and delivered requests twice (76), while the server was killed 18 times.
-**0 actions lost, 0 stored twice, all 72 phones equal to the database.** 1,494 actions met a conflict and were reported as one.
+Six runs of the simulation: 72 phones and 3,911 actions, through a proxy that cut connections before the server (358), lost
+the answer after the server had finished (34, 20 of them pushes) and delivered requests twice (14), while the server was killed 18 times.
+**0 actions lost, 0 stored twice, all 72 phones equal to the database.** 810 actions met a conflict and were reported as one.
 
 To check the checker, three faults were put in on purpose: no resend protection, a bookmark that skips, no lock on change
 numbers. The simulation caught the first two in 2 of 2 runs each and the third in 1 of 2, so the lock also has its own test
@@ -89,6 +89,9 @@ All fires for Los Angeles County: 88 fires, 55 KB compressed.
 - **Removed:** deleted rows, and rows that moved out of the area, arrive as `remove`.
 - **Push:** `POST /v1/ops`. The phone makes each action's id. The answer is stored with the change; a resend gets that answer.
 - **Two people, one report:** first change wins. The second gets `conflict` with the current version. Both texts are kept.
+
+- **For a typed client:** `/openapi.json` describes every request and answer. Times are UTC, whole seconds, ending in `Z`; ids are
+  UUIDs made on the phone; shapes are GeoJSON, longitude first.
 
 ## Limits
 

@@ -85,3 +85,9 @@ Reason: one bad item would stop a phone's outbox for ever.
 ## No sign-in yet (status: proposed)
 Choice: named as a gap; ports open on this computer only. Alternatives: a shared key, which looks safe and is not.
 Change if: anything is deployed. Then real accounts, and the server sets who wrote a report.
+
+## Typed API, one list per kind (status: proposed)
+Choice: every request and answer is described in OpenAPI; a pull returns `fires`, `reports` and `removed`; times are whole UTC seconds.
+Alternatives: one mixed list; free-form JSON; fractions of a second. Reason: a typed phone app can be built from the schema, and
+some standard date decoders refuse fractions. Order comes from the cursor, never from a time.
+Change if: a second kind of record grows large enough to need its own endpoint.
