@@ -11,7 +11,8 @@ from fireledger import db, match
 
 OUT = Path(__file__).resolve().parents[2] / "reviews" / "labelled_pairs.csv"
 SIZES = {"same": 45, "review": 30, "separate, near": 30, "separate, far": 15}
-COLUMNS = ["a_source", "a_key", "b_source", "b_key", "stratum", "stratum_size", "label", "labelled_by", "confirmed_by", "note"]
+COLUMNS = ["a_source", "a_key", "b_source", "b_key", "stratum", "stratum_size", "label", "labelled_by", "confirmed_by", "note",
+           "record_a", "record_b", "km", "days"]
 
 
 def stratum(p: match.Pair) -> str:
@@ -20,6 +21,10 @@ def stratum(p: match.Pair) -> str:
         return verdict
     hard = match.compare_names(p.a_name, p.b_name) != "different" or (p.km <= match.CLOSE_KM and abs(p.days or 0) <= 1)
     return "separate, near" if hard else "separate, far"
+
+
+def describe(name, acres) -> str:
+    return f"{name}, {'size not reported' if acres is None else f'{acres:g} acres'}"
 
 
 def main() -> None:
@@ -38,7 +43,8 @@ def main() -> None:
         w = csv.writer(f)
         w.writerow(COLUMNS)
         for p, name, size in picked:
-            w.writerow([p.a_source, p.a_key, p.b_source, p.b_key, name, size, "", "", "", ""])
+            w.writerow([p.a_source, p.a_key, p.b_source, p.b_key, name, size, "", "", "", "",
+                        describe(p.a_name, p.a_acres), describe(p.b_name, p.b_acres), f"{p.km:.1f}", p.days])
 
 
 if __name__ == "__main__":

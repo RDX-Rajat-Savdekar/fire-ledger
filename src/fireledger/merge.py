@@ -147,8 +147,12 @@ def merge(conn: psycopg.Connection) -> dict:
         member += [(s, k, ids[root]) for (s, k), root in home.items()]
         _write(conn, member, doubtful, judged)
         changed = _publish(conn)
+        # Said out loud, because damage nobody could place would otherwise just be missing from the map.
+        loose = dict(conn.execute("""
+            SELECT 'unplaced ' || source, count(*) FROM item WHERE source IN ('air', 'dins') AND NOT EXISTS (
+                SELECT FROM fire_member f WHERE (f.source, f.source_key) = (item.source, item.key)) GROUP BY 1"""))
     verdicts = Counter(v for _, v, _ in judged)
-    return {"fires": len(clusters), "compared": len(judged), **verdicts, **changed, "seconds": round(time.time() - began, 1)}
+    return {"fires": len(clusters), "compared": len(judged), **verdicts, **changed, **loose, "seconds": round(time.time() - began, 1)}
 
 
 def _write(conn, member, doubtful, judged) -> None:

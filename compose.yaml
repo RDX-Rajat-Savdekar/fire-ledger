@@ -11,5 +11,13 @@ services:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "fireledger"]
       interval: 2s
       retries: 30
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://fireledger:local-only@db:5432/fireledger
+    depends_on:
+      db: {condition: service_healthy}
+    # This computer only: the API has no sign-in.
+    ports: ["127.0.0.1:8010:8010"]
 volumes:
   pg:

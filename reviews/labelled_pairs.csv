@@ -1,121 +1,121 @@
-a_source,a_key,b_source,b_key,stratum,stratum_size,label,labelled_by,confirmed_by,note
-calfire,9ebacc83-5d1a-4ef4-b62d-65792274abb6,frap,597765c4-8f25-4796-8e17-bdf31885fb58,"separate, near",48,separate,Claude,,
-calfire,958027b6-fb08-4446-a276-0696bb0bf778,frap,6cff149c-df2e-4f1c-a522-d8dad00aba95,"separate, near",48,separate,Claude,,
-calfire,30df76e5-e4f5-4b4f-b8ff-50f98d6ce14a,wfigs,8fb753c6-3866-4716-9ea1-ed5f2f5209f3,same,555,same,Claude,,
-calfire,ce840fb1-e2d2-4b9a-bc9c-fbe67dbddb7f,wfigs,1b5c5743-97fe-46cb-85d5-32612608a1f1,"separate, far",1205,separate,Claude,,
-calfire,3862596b-1d06-4879-98a5-764e88524db6,frap,bd95fb44-beef-47af-adff-4c511750c47c,review,62,same,Claude,,
-calfire,dab25b3c-d36c-4778-a9e8-edf2f5ef7407,wfigs,34a25173-1ba0-49ec-b85d-282711799acc,review,62,unsure,Claude,,complex against its main fire
-calfire,810ed9c5-010c-4149-ad21-4afaa724d944,wfigs,1c6fce9d-ccc9-4eb5-beb2-520b90b85498,same,555,same,Claude,,
-calfire,d868ae36-7e0e-4d19-a189-ad934b180a95,frap,ff9ad11a-6034-4219-bf88-edf3553db01a,same,555,same,Claude,,
-calfire,8947103b-e2c9-4e5e-b65c-f31311816df6,wfigs,be60b30d-5560-45ee-87bc-6854709a4876,"separate, near",48,separate,Claude,,
-calfire,dab25b3c-d36c-4778-a9e8-edf2f5ef7407,frap,be246419-f76d-40bf-ac81-37bce7d536c6,review,62,unsure,Claude,,complex against its main fire
-calfire,1693e271-6411-4c4e-a83f-af66f94ca823,frap,1262c92d-4c0e-447c-ba9f-d2ed7b9800d4,review,62,same,Claude,,
-calfire,d06257a8-4409-4238-8f45-b27b8cf899b1,frap,0bfdace2-96aa-4a12-8712-e0d5563f4118,"separate, near",48,separate,Claude,,
-calfire,db6f387b-2654-44a6-815e-20491c5a37a2,wfigs,7b7920c8-3f34-4815-aca3-c529e3f121fe,review,62,same,Claude,,DINS lists incident 001473 as Lilac
-calfire,f7583812-6b99-4429-9ee1-cb016865ba44,frap,5c21708d-a6fc-4b00-9d92-83c906faa2e8,"separate, far",1205,separate,Claude,,
-calfire,c7565eb5-c12d-4401-ae8f-aeb3cc41b605,frap,9623f6a1-c304-4562-b7c1-e7dc3954d768,review,62,same,Claude,,
-calfire,308da93e-9695-4979-baa2-563a86c0685e,wfigs,252bd79e-f9ff-4593-b075-226d251090a6,same,555,same,Claude,,
-calfire,99c6e291-683f-4922-88b8-deb713154b5e,frap,7c89e7a4-de9f-4694-b696-e370ed859a84,"separate, near",48,separate,Claude,,
-calfire,7a578d42-20dd-478a-8689-c0399a75262a,wfigs,03a82213-d258-446d-9214-b2ec31c86131,same,555,same,Claude,,
-calfire,58a0c153-985b-4481-961c-92af3023bb6b,frap,882d8f0e-63ff-4d07-a899-d8fd0c07029f,same,555,same,Claude,,
-calfire,014151c4-c77d-4fe5-9ffc-d90909ed8f4b,frap,6c678968-5c12-490c-9a41-fc3ab1b2a936,same,555,same,Claude,,
-calfire,549b3868-2d30-4653-b876-eafce2d832a9,frap,b105bfd7-d6b0-4ade-a769-942e5ce2553c,"separate, near",48,separate,Claude,,
-calfire,7a358a73-e272-4675-9046-9cc2c9fca091,frap,540a3840-d5e5-41ed-a4b6-02d3d2b2a5ba,same,555,same,Claude,,
-calfire,a9719e0a-db5d-48d4-895c-5b096ae1802d,wfigs,386ebecf-af18-442d-b5d9-e2772b91914a,same,555,same,Claude,,
-calfire,99c6e291-683f-4922-88b8-deb713154b5e,wfigs,a4cffd75-95d3-4e55-a22b-3c67332fb2b7,"separate, near",48,same,Claude,,
-calfire,1191b16b-f398-4545-9827-674ed99b1f05,frap,7aad74f5-3c7f-466c-8f32-78a9f90bed1d,same,555,same,Claude,,
-calfire,549b3868-2d30-4653-b876-eafce2d832a9,frap,5f268ec7-b5d5-4852-a653-98f192ae07df,"separate, near",48,separate,Claude,,
-calfire,bb9b7499-20f7-4511-879f-b9b14c82f146,wfigs,7f4a1474-6439-44f3-8f0d-083dcfd33639,"separate, near",48,separate,Claude,,
-calfire,5e349d97-2863-4b52-a2ed-0f4560d8b1cf,frap,13216b3c-89ad-4243-a046-71af710b81be,review,62,same,Claude,,
-calfire,83adc92b-bd6c-458a-a2b1-43b3ee2c27b3,frap,4523d61f-2fb5-4b4e-8a25-ae32f4326853,same,555,same,Claude,,
-calfire,0978d823-3b2d-4363-b7fa-00e1ad015af6,wfigs,6bd57875-e10e-49ec-91d7-854504298fa1,same,555,same,Claude,,
-calfire,c8d4f29a-e833-49e9-a905-f02af3a6205e,wfigs,196aa483-4c77-47a8-8671-b1a604911a60,same,555,same,Claude,,
-calfire,a691fef4-eefe-4f79-bff8-64fa7e0fe8c5,frap,e56c2d15-e090-422f-93be-dfca3d53fec5,same,555,same,Claude,,
-calfire,2f318308-6d04-4f05-8834-9f7cdce2383a,wfigs,7a95643f-bc71-4096-807c-7be9ee347579,same,555,same,Claude,,
-calfire,310efa03-a8be-465b-b30f-102a76b15080,wfigs,d7813eb7-99d3-4c47-9764-85835123de0f,same,555,same,Claude,,
-calfire,27b9f8cd-a1b4-4bb9-8f2a-2e75322ba48e,wfigs,4897b640-92bf-4a1b-95ee-b3b932a441d5,"separate, near",48,separate,Claude,,
-calfire,85af7553-a237-4ce6-921b-e9d46a86bbce,wfigs,5812ffdb-0436-4127-94fd-3c3209343f88,"separate, near",48,separate,Claude,,
-calfire,b8f95fe9-87af-4f12-a351-4fd38ad0bae6,frap,fdf05c26-b517-44c3-994f-ad642bad73b2,"separate, near",48,unsure,Claude,,complex against one of its fires
-calfire,daf2547e-0b0a-4876-b073-58c2a9655725,frap,c9244bc2-7faa-4871-a9e3-6c4b1b176ce1,same,555,same,Claude,,
-calfire,e6f0fbb8-8a04-4969-9dfe-6ff995e1c84c,wfigs,cf4a689a-adf5-44f1-819d-4faaf2921164,same,555,same,Claude,,
-calfire,bc6cfae1-6556-46a7-ab4a-4a7598c07d8b,wfigs,bdc1258e-096f-437c-994b-69cb7868b223,same,555,same,Claude,,
-calfire,3e9cca98-ed61-4b7a-bf78-a39caa8b0535,frap,b105bfd7-d6b0-4ade-a769-942e5ce2553c,review,62,same,Claude,,
-calfire,adb9e4c0-569d-485d-bced-0cee394bc3c3,frap,d7ba843a-9070-49b6-af65-cfec4eeddb4e,"separate, near",48,separate,Claude,,
-calfire,da287753-457a-4eea-8ff6-5c43108e2de3,wfigs,182e94eb-1b6a-473b-8499-8c1ebd68d69d,"separate, far",1205,separate,Claude,,
-calfire,ec207bc6-a379-4462-8671-d2b99e271d3e,wfigs,ad30febb-78d6-48c2-b71c-da2cc3a9331c,"separate, near",48,separate,Claude,,
-calfire,210bd886-cea4-4916-9d04-7bd28063c8dd,wfigs,7ee5f953-07da-4d83-8801-67ad77805016,"separate, far",1205,separate,Claude,,
-calfire,5ab32f4d-a6a0-4e9f-9689-f55b7a2c03cf,wfigs,8af1dada-fd9b-4e9c-b3a0-9b9dba0e70cf,same,555,same,Claude,,
-calfire,cb94c161-a4a5-4734-ac55-80bad3ccfc8b,wfigs,b7fcd7e3-b5ca-4e41-8d2e-91c0f25dee78,same,555,same,Claude,,
-calfire,15701491-c78d-4cef-af34-06398c665132,frap,a98a8b94-5643-45cd-bf2f-45bb9e2826b7,review,62,unsure,Claude,,size and number differ
-calfire,3e3dfee3-8214-4341-a777-6b0ad643c9af,wfigs,ad30febb-78d6-48c2-b71c-da2cc3a9331c,review,62,same,Claude,,
-calfire,8a82fc3c-9e5b-4498-b59f-6e11eacdd7ce,frap,6f26b1d5-926d-42be-a0df-fd232322576c,review,62,same,Claude,,
-calfire,cd5d2222-9721-4800-a0b7-604d56b86a93,frap,2ef49b93-525f-4232-af7f-e86fe4cdf6f3,same,555,same,Claude,,
-calfire,acf7159e-eb73-4cbd-ba94-20871e0edb11,frap,ee182ac5-8416-4f6d-9a13-308b665c9789,"separate, far",1205,separate,Claude,,
-calfire,db6f387b-2654-44a6-815e-20491c5a37a2,frap,c7ad1f4d-71fb-4008-bc4f-ff5f75429340,review,62,same,Claude,,DINS lists incident 001473 as Lilac
-calfire,7f5d9531-c8cc-46cf-b4a2-0287e5f82934,wfigs,6bd82f3a-c0bf-4d6c-81bf-00d3d9cb17ff,review,62,same,Claude,,
-calfire,8dcc0ed8-641f-4b85-b853-9ed4473f5e51,wfigs,7b7920c8-3f34-4815-aca3-c529e3f121fe,"separate, near",48,unsure,Claude,,CAL FIRE seems to list this fire twice
-calfire,adb9e4c0-569d-485d-bced-0cee394bc3c3,wfigs,46fc964b-addd-4cc2-a3b8-8b9fbc19efe8,"separate, near",48,separate,Claude,,
-calfire,7e192d1a-cdab-443a-b895-b6190b050526,wfigs,ea395d39-2f9a-424a-b7f4-8d9ccb5831ff,"separate, near",48,separate,Claude,,
-calfire,99c6e291-683f-4922-88b8-deb713154b5e,wfigs,ecce493f-9101-4d63-8f8b-fa296ec533b8,"separate, near",48,separate,Claude,,
-calfire,cb94c161-a4a5-4734-ac55-80bad3ccfc8b,wfigs,7a7478d9-abcf-4496-b7eb-98e9a17b460f,"separate, far",1205,separate,Claude,,
-calfire,89f1e05a-5652-451a-8c41-4d65df907617,wfigs,35293d43-0d24-45b2-b319-3aa9bb1f89c5,"separate, near",48,unsure,Claude,,complex against one of its fires
-calfire,357031c1-f5cb-40af-a634-754e427f7fb0,frap,a9920564-5805-4996-88f4-d460e5c7b382,"separate, far",1205,separate,Claude,,
-calfire,32bba53a-d4c6-4672-b63a-49448c53fa68,frap,62d979b3-9eb9-453e-8ffc-4d2a68da7a83,same,555,same,Claude,,
-calfire,bb9b7499-20f7-4511-879f-b9b14c82f146,wfigs,f4126598-163c-4ca4-8ded-ccf7ca4d2a89,review,62,same,Claude,,"same minute, same 10 acres"
-calfire,9e256520-38d3-4c92-84f5-d09ca04fcd94,frap,3b6de157-90c6-4873-ab62-594e7f2dac61,review,62,same,Claude,,
-calfire,f7e153f3-91da-4cc3-a33b-dd7783c36a02,wfigs,95357179-b441-47bf-90ee-ab70c9b733a0,same,555,same,Claude,,
-calfire,c6b55ce4-48c8-4027-978b-b880b4dfd5b5,frap,b4a866ba-9fe3-430b-8033-df058f253dcc,same,555,same,Claude,,
-calfire,c26bbba5-e5c9-4d07-85ea-830845edb464,frap,c465575b-0b61-4908-a241-8180b23fac39,"separate, far",1205,separate,Claude,,
-calfire,d45df9b2-8dc5-4d88-864b-f3a842c8a2fc,wfigs,af1f1da6-6800-4ca1-b7b1-bc7e80265166,same,555,same,Claude,,
-calfire,e68315fd-ee43-4666-baaf-5d02e7c741c2,wfigs,53b0dcdd-5456-4355-9614-824cf2e3e438,review,62,same,Claude,,
-calfire,c594e5d5-06d5-4f9a-bd37-f2280f9af8f1,frap,ae1671a9-34a9-487f-ad43-9cc0b20809c0,review,62,same,Claude,,
-calfire,04a5ac6f-f585-4327-8632-c9a152fb4f1f,frap,145430d4-9d55-49dd-9010-79f47f4b9c1f,review,62,same,Claude,,start day differs by 2
-calfire,426e587d-404d-43dc-a013-913bc5a1f41f,frap,d94bcc9e-7e65-43e4-b082-0f7c744288f7,review,62,same,Claude,,
-calfire,c9714e61-62c3-42a3-ac4b-2f9e1ed09b94,wfigs,efcaef52-8e7a-4c50-8839-aac8c74e4426,"separate, far",1205,separate,Claude,,
-calfire,20c16664-f935-4302-82fc-7da0f9bfc53f,wfigs,df5911c1-b4ea-469a-a704-a9dcbfec33bc,review,62,same,Claude,,
-calfire,588fcef3-7626-44c3-ab26-83f2ef19111c,frap,58f2c42f-c861-4162-997a-91ca5466b775,same,555,same,Claude,,
-calfire,04e9f4df-71c5-44e7-af1d-82e24f1c1933,frap,7e9e29aa-389d-4a09-9d63-d27d87c55a06,review,62,same,Claude,,AQUADUCT is a misspelling
-calfire,34e4304f-08ba-4f21-a702-4194334667d8,wfigs,5ba3ed31-2936-4f1a-a5c2-ed27cd609007,same,555,same,Claude,,
-calfire,bdc85ac3-5b32-41f9-9731-2ed55ae7fb8f,frap,f13fa057-f231-4395-a4fd-ffd45a64b558,same,555,same,Claude,,
-calfire,a5bbfa60-7ac3-4bb2-95fc-3122598ea125,frap,b2c72852-8a15-443f-a705-d23a614c7ccb,"separate, near",48,separate,Claude,,
-calfire,2be4f2a6-19d4-490e-8648-1acbea88a198,wfigs,7a411c93-a4a4-4b1d-aa45-8691abbdfe77,"separate, near",48,same,Claude,,location says Klamath Dutch Road
-calfire,5e349d97-2863-4b52-a2ed-0f4560d8b1cf,wfigs,44732838-6820-41a3-9880-76b354f952b5,review,62,same,Claude,,
-calfire,3c0ac68e-5cec-4c96-a322-18bc6e43992c,frap,774ed9cc-a5c7-4630-a8a6-7534f1ca1dd3,same,555,same,Claude,,
-calfire,28aa78f0-0642-465e-8ad5-e6a6a7fc328b,wfigs,7aaa913f-9b4c-4e78-9a90-674c3f7beca7,same,555,same,Claude,,
-calfire,d01f8246-e27f-421e-b342-58d949af2209,wfigs,460b2eeb-e5c9-4fa2-84ae-53046070c66c,"separate, near",48,separate,Claude,,
-calfire,4eef0191-65aa-46a0-8227-d1553896a5b0,frap,ad7a2d84-ff9a-4c89-95ee-b13c0fdae28e,same,555,same,Claude,,
-calfire,8dcc0ed8-641f-4b85-b853-9ed4473f5e51,frap,c7ad1f4d-71fb-4008-bc4f-ff5f75429340,review,62,unsure,Claude,,CAL FIRE seems to list this fire twice
-calfire,814f890b-75ab-443d-9cdf-badffd41e9f9,frap,cc27309f-db61-440e-bf91-e89f4cb1e032,same,555,same,Claude,,
-calfire,f1305f68-6b22-4851-9448-6f1c209f9f21,wfigs,6b1ffcfb-ad90-4ea2-9e18-a26c60fa597f,"separate, near",48,separate,Claude,,
-calfire,ce840fb1-e2d2-4b9a-bc9c-fbe67dbddb7f,wfigs,5d65edfe-090d-4131-a4e5-060a6f8ebf53,review,62,same,Claude,,
-calfire,bb9b7499-20f7-4511-879f-b9b14c82f146,frap,6817a72c-90cf-4cd4-8f26-2b9622f1f140,"separate, near",48,separate,Claude,,
-calfire,805b0f33-c6d9-4aa4-b3c1-e067b490bed6,wfigs,70f2b892-2095-4107-b7e5-fac395ba9d8d,same,555,same,Claude,,
-calfire,f967b9d0-6970-4f20-bccc-3c8df66cd38e,wfigs,63b5e8aa-13b1-451f-9648-1c2c6dccae1a,same,555,same,Claude,,
-calfire,3ddaa74b-f795-4e8d-8e53-d837f98be748,frap,cd8f6603-2fde-47c0-b034-3e443b4aa141,same,555,same,Claude,,
-calfire,d3407a0a-c308-4e10-a15f-08495b10f278,wfigs,1839e996-cb85-4d68-845a-fa8367df7dd8,same,555,same,Claude,,
-calfire,f77059ce-71e5-429e-867c-3cb616e94659,wfigs,092a6442-1660-4eac-83cc-8d1e8292370f,review,62,same,Claude,,"same spot, start differs by 3 days"
-calfire,78a75770-7abe-41cb-be5b-98b04750d43f,frap,c3b9df18-fc72-4c48-9eff-fe9f09116583,same,555,same,Claude,,
-calfire,914e88e1-6397-481c-913f-c99cbd6db94e,frap,ae6d8833-b8ff-4ce5-9bba-d1f6ee42e365,"separate, far",1205,separate,Claude,,
-calfire,bb9b7499-20f7-4511-879f-b9b14c82f146,frap,6710a452-32da-402d-b6aa-5785eb412e90,"separate, near",48,separate,Claude,,
-calfire,99c6e291-683f-4922-88b8-deb713154b5e,wfigs,ab40fb44-5fed-488f-beeb-69585f71f17f,"separate, far",1205,separate,Claude,,
-calfire,da5d92f0-bdba-46d6-bd78-857153ff630c,frap,f624e8ac-1ecf-43f1-bef6-e4e7494f8393,same,555,same,Claude,,
-calfire,6568707c-d456-47e3-8919-27f6dd6d1167,frap,6cff149c-df2e-4f1c-a522-d8dad00aba95,"separate, near",48,separate,Claude,,
-calfire,c7565eb5-c12d-4401-ae8f-aeb3cc41b605,wfigs,9946eef5-d1da-493b-9915-823bce2b19f5,review,62,same,Claude,,
-calfire,9ebacc83-5d1a-4ef4-b62d-65792274abb6,frap,b2c72852-8a15-443f-a705-d23a614c7ccb,same,555,same,Claude,,
-calfire,85af7553-a237-4ce6-921b-e9d46a86bbce,wfigs,ea395d39-2f9a-424a-b7f4-8d9ccb5831ff,"separate, near",48,separate,Claude,,
-calfire,6b89b685-6a60-49dd-81ea-f33ec5dfa215,frap,f08d01ac-61c7-44a6-b507-984f734156d2,review,62,same,Claude,,
-calfire,21d53170-b5d9-4fb2-a771-73e47c76bafb,wfigs,db41ad24-050b-4942-b3c1-a9cd227c17ee,"separate, near",48,separate,Claude,,
-calfire,ce840fb1-e2d2-4b9a-bc9c-fbe67dbddb7f,frap,23a03bf0-c6f9-490d-ba3a-bf50dff91e76,review,62,same,Claude,,
-calfire,cc87b46f-ddbb-4527-bee3-e7b960a30773,wfigs,e49b8ca5-cf51-436a-88de-cc0c70976a77,"separate, far",1205,separate,Claude,,
-calfire,c8df0d76-a014-495f-be50-250593d901ef,wfigs,76f93d67-f470-49e7-a757-ddca9d5e1ed7,same,555,same,Claude,,
-calfire,8ea1537d-2560-4d08-bfe0-060cf5275e54,frap,b204e3c2-574b-438e-b320-a7ec1914ab2f,same,555,same,Claude,,
-calfire,f77059ce-71e5-429e-867c-3cb616e94659,frap,0a2533b0-66a5-4217-9446-84daaf9294fb,review,62,same,Claude,,"same spot, start differs by 3 days"
-calfire,b228fa71-e2c7-4b82-aa46-cefd7f2149fb,frap,2a001657-e0d8-4ee2-aee5-602910ee4cef,"separate, near",48,unsure,Claude,,"same spot, different name"
-calfire,ca0402e9-9abd-4463-8187-074d9fcab146,wfigs,a40f8183-0002-4382-b228-a5608848b67c,same,555,same,Claude,,
-calfire,38072cab-1319-4e37-8cf7-eff12add7f41,wfigs,3aa33364-e4cd-4073-a602-3e03e6e6d1b1,"separate, far",1205,separate,Claude,,
-calfire,5da4a983-58e7-49ad-b5fd-0be908b61d1d,wfigs,f4126598-163c-4ca4-8ded-ccf7ca4d2a89,review,62,separate,Claude,,
-calfire,c3f6d925-9839-4139-baad-2765138f45db,frap,6817a72c-90cf-4cd4-8f26-2b9622f1f140,"separate, near",48,separate,Claude,,
-calfire,12d20e32-91dc-4b6a-8e69-2adff3634ee2,wfigs,869ac428-d84d-47f0-be7b-3e9ace965ae0,same,555,same,Claude,,
-calfire,a2cadcf4-8cff-4e1d-9ace-416a54322d13,wfigs,cc6e4048-cf9d-492a-a6cd-2d6debbf7ddc,same,555,same,Claude,,
-calfire,404ad26e-a248-4c56-b35d-5a5c6f9ec3e3,wfigs,840af67c-5803-4349-a9f8-a7a468b1b6fa,"separate, far",1205,separate,Claude,,
-calfire,3b0d8af8-f3c9-4629-8735-641d9f6af3e7,frap,73730f90-5d60-4850-98c2-2431c4284cd7,"separate, far",1205,separate,Claude,,
+a_source,a_key,b_source,b_key,stratum,stratum_size,label,labelled_by,confirmed_by,note,record_a,record_b,km,days
+calfire,9ebacc83-5d1a-4ef4-b62d-65792274abb6,frap,597765c4-8f25-4796-8e17-bdf31885fb58,"separate, near",48,separate,Claude,,,"Heaven Fire, 20.1 acres","RAVEN, 10.2 acres",18.9,5
+calfire,958027b6-fb08-4446-a276-0696bb0bf778,frap,6cff149c-df2e-4f1c-a522-d8dad00aba95,"separate, near",48,separate,Claude,,,"Copper Fire, 10.7 acres","BROWN, 166.7 acres",3.5,0
+calfire,30df76e5-e4f5-4b4f-b8ff-50f98d6ce14a,wfigs,8fb753c6-3866-4716-9ea1-ed5f2f5209f3,same,555,same,Claude,,,"Alpaugh Fire, 2664 acres","ALPAUGH, 2654 acres",0.0,0
+calfire,ce840fb1-e2d2-4b9a-bc9c-fbe67dbddb7f,wfigs,1b5c5743-97fe-46cb-85d5-32612608a1f1,"separate, far",1205,separate,Claude,,,"R-3 Fire, 500 acres","R-7 BISCAR, 3 acres",18.0,0
+calfire,3862596b-1d06-4879-98a5-764e88524db6,frap,bd95fb44-beef-47af-adff-4c511750c47c,review,62,same,Claude,,,"Dan Fire, 100 acres","DAN, 24.4 acres",5.4,0
+calfire,dab25b3c-d36c-4778-a9e8-edf2f5ef7407,wfigs,34a25173-1ba0-49ec-b85d-282711799acc,review,62,unsure,Claude,,complex against its main fire,"Swift Complex, 540 acres","PEAK, 505.3 acres",0.0,0
+calfire,810ed9c5-010c-4149-ad21-4afaa724d944,wfigs,1c6fce9d-ccc9-4eb5-beb2-520b90b85498,same,555,same,Claude,,,"Milpas Fire, 43.2 acres","MILPAS, 0 acres",1.0,0
+calfire,d868ae36-7e0e-4d19-a189-ad934b180a95,frap,ff9ad11a-6034-4219-bf88-edf3553db01a,same,555,same,Claude,,,"Academy Fire, 49 acres","ACADEMY, 49.7 acres",0.0,0
+calfire,8947103b-e2c9-4e5e-b65c-f31311816df6,wfigs,be60b30d-5560-45ee-87bc-6854709a4876,"separate, near",48,separate,Claude,,,"Court Fire, 12.1 acres","DOVE, 221 acres",1.8,-1
+calfire,dab25b3c-d36c-4778-a9e8-edf2f5ef7407,frap,be246419-f76d-40bf-ac81-37bce7d536c6,review,62,unsure,Claude,,complex against its main fire,"Swift Complex, 540 acres","PEAK, 505.3 acres",0.0,0
+calfire,1693e271-6411-4c4e-a83f-af66f94ca823,frap,1262c92d-4c0e-447c-ba9f-d2ed7b9800d4,review,62,same,Claude,,,"Quarry Fire, 25.9 acres","QUARRY, 25.8 acres",8.8,1
+calfire,d06257a8-4409-4238-8f45-b27b8cf899b1,frap,0bfdace2-96aa-4a12-8712-e0d5563f4118,"separate, near",48,separate,Claude,,,"1-3 Fire, 250 acres","1-4, 4451.1 acres",2.1,0
+calfire,db6f387b-2654-44a6-815e-20491c5a37a2,wfigs,7b7920c8-3f34-4815-aca3-c529e3f121fe,review,62,same,Claude,,DINS lists incident 001473 as Lilac,"Lilac Fire, 85 acres","LILAC 2, 0 acres",0.9,0
+calfire,f7583812-6b99-4429-9ee1-cb016865ba44,frap,5c21708d-a6fc-4b00-9d92-83c906faa2e8,"separate, far",1205,separate,Claude,,,"Island Fire, 10 acres","MAX, 410 acres",13.5,1
+calfire,c7565eb5-c12d-4401-ae8f-aeb3cc41b605,frap,9623f6a1-c304-4562-b7c1-e7dc3954d768,review,62,same,Claude,,,"W-2 Fire, 24.7 acres","W-2 FITZHUGH, 20.4 acres",2.6,0
+calfire,308da93e-9695-4979-baa2-563a86c0685e,wfigs,252bd79e-f9ff-4593-b075-226d251090a6,same,555,same,Claude,,,"Steele Fire, 51 acres","STEELE, 50.8 acres",0.0,0
+calfire,99c6e291-683f-4922-88b8-deb713154b5e,frap,7c89e7a4-de9f-4694-b696-e370ed859a84,"separate, near",48,separate,Claude,,,"R-10 Fire, 100 acres","R-12 RAMHORN, 3.3 acres",4.4,0
+calfire,7a578d42-20dd-478a-8689-c0399a75262a,wfigs,03a82213-d258-446d-9214-b2ec31c86131,same,555,same,Claude,,,"Tennant Fire, 13.5 acres","TENNANT, 13.5 acres",0.0,0
+calfire,58a0c153-985b-4481-961c-92af3023bb6b,frap,882d8f0e-63ff-4d07-a899-d8fd0c07029f,same,555,same,Claude,,,"Saddle Fire, 206 acres","SADDLE, 131.9 acres",0.0,0
+calfire,014151c4-c77d-4fe5-9ffc-d90909ed8f4b,frap,6c678968-5c12-490c-9a41-fc3ab1b2a936,same,555,same,Claude,,,"Silver Fire, 1600 acres","SILVER, 1605.1 acres",0.1,0
+calfire,549b3868-2d30-4653-b876-eafce2d832a9,frap,b105bfd7-d6b0-4ade-a769-942e5ce2553c,"separate, near",48,separate,Claude,,,"1-4 Fire, 4451 acres","18-1, 463 acres",4.4,0
+calfire,7a358a73-e272-4675-9046-9cc2c9fca091,frap,540a3840-d5e5-41ed-a4b6-02d3d2b2a5ba,same,555,same,Claude,,,"33 Fire, 11.3 acres","33, 11.4 acres",0.0,-1
+calfire,a9719e0a-db5d-48d4-895c-5b096ae1802d,wfigs,386ebecf-af18-442d-b5d9-e2772b91914a,same,555,same,Claude,,,"Border 2 Fire, 6625 acres","BORDER 2, 6629.9 acres",0.1,0
+calfire,99c6e291-683f-4922-88b8-deb713154b5e,wfigs,a4cffd75-95d3-4e55-a22b-3c67332fb2b7,"separate, near",48,same,Claude,,,"R-10 Fire, 100 acres","R-10 SPANISH, 97 acres",8.2,0
+calfire,1191b16b-f398-4545-9827-674ed99b1f05,frap,7aad74f5-3c7f-466c-8f32-78a9f90bed1d,same,555,same,Claude,,,"Idria Fire, 330 acres","IDRIA, 310.3 acres",0.0,0
+calfire,549b3868-2d30-4653-b876-eafce2d832a9,frap,5f268ec7-b5d5-4852-a653-98f192ae07df,"separate, near",48,separate,Claude,,,"1-4 Fire, 4451 acres","1-3, 150.8 acres",4.9,0
+calfire,bb9b7499-20f7-4511-879f-b9b14c82f146,wfigs,7f4a1474-6439-44f3-8f0d-083dcfd33639,"separate, near",48,separate,Claude,,,"F22 Fire, 10 acres","SALT, 25580 acres",0.0,0
+calfire,5e349d97-2863-4b52-a2ed-0f4560d8b1cf,frap,13216b3c-89ad-4243-a046-71af710b81be,review,62,same,Claude,,,"Steele Fire, 28 acres","STEELE 2, 28.4 acres",0.0,0
+calfire,83adc92b-bd6c-458a-a2b1-43b3ee2c27b3,frap,4523d61f-2fb5-4b4e-8a25-ae32f4326853,same,555,same,Claude,,,"Lidia Fire, 348 acres","LIDIA, 347.7 acres",0.2,0
+calfire,0978d823-3b2d-4363-b7fa-00e1ad015af6,wfigs,6bd57875-e10e-49ec-91d7-854504298fa1,same,555,same,Claude,,,"Norton Fire, 55.2 acres","NORTON, 55.2 acres",0.3,0
+calfire,c8d4f29a-e833-49e9-a905-f02af3a6205e,wfigs,196aa483-4c77-47a8-8671-b1a604911a60,same,555,same,Claude,,,"Inn Fire, 728 acres","INN, 726.6 acres",0.0,0
+calfire,a691fef4-eefe-4f79-bff8-64fa7e0fe8c5,frap,e56c2d15-e090-422f-93be-dfca3d53fec5,same,555,same,Claude,,,"Dias Fire, 852 acres","DIAS, 852.1 acres",0.0,0
+calfire,2f318308-6d04-4f05-8834-9f7cdce2383a,wfigs,7a95643f-bc71-4096-807c-7be9ee347579,same,555,same,Claude,,,"Needles Fires, 9.5 acres","Needles, 13.2 acres",0.0,0
+calfire,310efa03-a8be-465b-b30f-102a76b15080,wfigs,d7813eb7-99d3-4c47-9764-85835123de0f,same,555,same,Claude,,,"Posta Fire, 23 acres","POSTA, 19.1 acres",1.1,0
+calfire,27b9f8cd-a1b4-4bb9-8f2a-2e75322ba48e,wfigs,4897b640-92bf-4a1b-95ee-b3b932a441d5,"separate, near",48,separate,Claude,,,"Sophie Fire, 9.3 acres","CHEROKEE, 2.8 acres",4.1,-1
+calfire,85af7553-a237-4ce6-921b-e9d46a86bbce,wfigs,5812ffdb-0436-4127-94fd-3c3209343f88,"separate, near",48,separate,Claude,,,"6-5 Fire, 7037 acres","6-2, 1024.9 acres",4.4,0
+calfire,b8f95fe9-87af-4f12-a351-4fd38ad0bae6,frap,fdf05c26-b517-44c3-994f-ad642bad73b2,"separate, near",48,unsure,Claude,,complex against one of its fires,"SKU Early June Lightning Complex, 108.1 acres","TABLE ROCK, 98.7 acres",2.5,0
+calfire,daf2547e-0b0a-4876-b073-58c2a9655725,frap,c9244bc2-7faa-4871-a9e3-6c4b1b176ce1,same,555,same,Claude,,,"Montana Fire, 20 acres","MONTANA, 18.8 acres",0.2,0
+calfire,e6f0fbb8-8a04-4969-9dfe-6ff995e1c84c,wfigs,cf4a689a-adf5-44f1-819d-4faaf2921164,same,555,same,Claude,,,"Tombstone Fire, 49 acres","Tombstone, 48.3 acres",0.0,0
+calfire,bc6cfae1-6556-46a7-ab4a-4a7598c07d8b,wfigs,bdc1258e-096f-437c-994b-69cb7868b223,same,555,same,Claude,,,"Mountain Fire, 980 acres","MOUNTAIN, 980 acres",3.8,0
+calfire,3e9cca98-ed61-4b7a-bf78-a39caa8b0535,frap,b105bfd7-d6b0-4ade-a769-942e5ce2553c,review,62,same,Claude,,,"18-1 Fire, 463 acres","18-1, 463 acres",9.6,0
+calfire,adb9e4c0-569d-485d-bced-0cee394bc3c3,frap,d7ba843a-9070-49b6-af65-cfec4eeddb4e,"separate, near",48,separate,Claude,,,"Dale Fire, 1096 acres","BRADFORD BRANCH, 11.4 acres",1.3,0
+calfire,da287753-457a-4eea-8ff6-5c43108e2de3,wfigs,182e94eb-1b6a-473b-8499-8c1ebd68d69d,"separate, far",1205,separate,Claude,,,"Canyon Fire, 2278 acres","Felspar, 0.1 acres",16.6,4
+calfire,ec207bc6-a379-4462-8671-d2b99e271d3e,wfigs,ad30febb-78d6-48c2-b71c-da2cc3a9331c,"separate, near",48,separate,Claude,,,"Scales Fire, 20 acres","HENDERSON, 79.4 acres",0.0,-1
+calfire,210bd886-cea4-4916-9d04-7bd28063c8dd,wfigs,7ee5f953-07da-4d83-8801-67ad77805016,"separate, far",1205,separate,Claude,,,"Granite Fire, 19 acres","JACK, 0.1 acres",22.5,1
+calfire,5ab32f4d-a6a0-4e9f-9689-f55b7a2c03cf,wfigs,8af1dada-fd9b-4e9c-b3a0-9b9dba0e70cf,same,555,same,Claude,,,"Crossing Fire, 126 acres","CROSSING, 126 acres",0.0,0
+calfire,cb94c161-a4a5-4734-ac55-80bad3ccfc8b,wfigs,b7fcd7e3-b5ca-4e41-8d2e-91c0f25dee78,same,555,same,Claude,,,"Fobes Fire, 29 acres","FOBES, 21.5 acres",0.3,0
+calfire,15701491-c78d-4cef-af34-06398c665132,frap,a98a8b94-5643-45cd-bf2f-45bb9e2826b7,review,62,unsure,Claude,,size and number differ,"Baldy Fire, 13.5 acres","BALDY 2, 7 acres",2.4,1
+calfire,3e3dfee3-8214-4341-a777-6b0ad643c9af,wfigs,ad30febb-78d6-48c2-b71c-da2cc3a9331c,review,62,same,Claude,,,"Henderson Fire, 3260 acres","HENDERSON, 79.4 acres",9.5,0
+calfire,8a82fc3c-9e5b-4498-b59f-6e11eacdd7ce,frap,6f26b1d5-926d-42be-a0df-fd232322576c,review,62,same,Claude,,,"4-1 Fire, 20.7 acres","4-1 WASHINGTON, 20.5 acres",0.1,0
+calfire,cd5d2222-9721-4800-a0b7-604d56b86a93,frap,2ef49b93-525f-4232-af7f-e86fe4cdf6f3,same,555,same,Claude,,,"Vleck Fire, 30 acres","VLECK, 32.1 acres",0.6,0
+calfire,acf7159e-eb73-4cbd-ba94-20871e0edb11,frap,ee182ac5-8416-4f6d-9a13-308b665c9789,"separate, far",1205,separate,Claude,,,"Pyrite Fire, 150 acres","RECHE, 18.2 acres",25.6,3
+calfire,db6f387b-2654-44a6-815e-20491c5a37a2,frap,c7ad1f4d-71fb-4008-bc4f-ff5f75429340,review,62,same,Claude,,DINS lists incident 001473 as Lilac,"Lilac Fire, 85 acres","LILAC 2, 80.5 acres",0.0,0
+calfire,7f5d9531-c8cc-46cf-b4a2-0287e5f82934,wfigs,6bd82f3a-c0bf-4d6c-81bf-00d3d9cb17ff,review,62,same,Claude,,,"Marshall Fire, 12 acres","Marshall 3, 8.5 acres",0.0,0
+calfire,8dcc0ed8-641f-4b85-b853-9ed4473f5e51,wfigs,7b7920c8-3f34-4815-aca3-c529e3f121fe,"separate, near",48,unsure,Claude,,CAL FIRE seems to list this fire twice,"Ncfr3 4 Fire, 80 acres","LILAC 2, 0 acres",1.6,0
+calfire,adb9e4c0-569d-485d-bced-0cee394bc3c3,wfigs,46fc964b-addd-4cc2-a3b8-8b9fbc19efe8,"separate, near",48,separate,Claude,,,"Dale Fire, 1096 acres","DALE BRANCH 5, 0.8 acres",12.2,1
+calfire,7e192d1a-cdab-443a-b895-b6190b050526,wfigs,ea395d39-2f9a-424a-b7f4-8d9ccb5831ff,"separate, near",48,separate,Claude,,,"6-2 Fire, 1025 acres","6-6, 8.5 acres",22.7,0
+calfire,99c6e291-683f-4922-88b8-deb713154b5e,wfigs,ecce493f-9101-4d63-8f8b-fa296ec533b8,"separate, near",48,separate,Claude,,,"R-10 Fire, 100 acres","R-12 RAMHORN, 2.6 acres",4.4,0
+calfire,cb94c161-a4a5-4734-ac55-80bad3ccfc8b,wfigs,7a7478d9-abcf-4496-b7eb-98e9a17b460f,"separate, far",1205,separate,Claude,,,"Fobes Fire, 29 acres","BRADFORD BRANCH, 11.4 acres",20.6,1
+calfire,89f1e05a-5652-451a-8c41-4d65df907617,wfigs,35293d43-0d24-45b2-b319-3aa9bb1f89c5,"separate, near",48,unsure,Claude,,complex against one of its fires,"Feather Complex Fire, 19.4 acres","LETTER, 10.6 acres",1.0,-1
+calfire,357031c1-f5cb-40af-a634-754e427f7fb0,frap,a9920564-5805-4996-88f4-d460e5c7b382,"separate, far",1205,separate,Claude,,,"Max Fire, 426 acres","FISH, 23.3 acres",24.2,-6
+calfire,32bba53a-d4c6-4672-b63a-49448c53fa68,frap,62d979b3-9eb9-453e-8ffc-4d2a68da7a83,same,555,same,Claude,,,"Rosa Fire, 1671 acres","ROSA, 1670.9 acres",0.0,0
+calfire,bb9b7499-20f7-4511-879f-b9b14c82f146,wfigs,f4126598-163c-4ca4-8ded-ccf7ca4d2a89,review,62,same,Claude,,"same minute, same 10 acres","F22 Fire, 10 acres","SALT 14-3, 10 acres",0.0,0
+calfire,9e256520-38d3-4c92-84f5-d09ca04fcd94,frap,3b6de157-90c6-4873-ab62-594e7f2dac61,review,62,same,Claude,,,"S-14 Fire, 50 acres","S-14, 44.3 acres",9.5,0
+calfire,f7e153f3-91da-4cc3-a33b-dd7783c36a02,wfigs,95357179-b441-47bf-90ee-ab70c9b733a0,same,555,same,Claude,,,"Toro Fire, 27.8 acres","TORO, 30 acres",1.2,0
+calfire,c6b55ce4-48c8-4027-978b-b880b4dfd5b5,frap,b4a866ba-9fe3-430b-8033-df058f253dcc,same,555,same,Claude,,,"Nella Fire, 535 acres","NELLA, 458 acres",0.0,0
+calfire,c26bbba5-e5c9-4d07-85ea-830845edb464,frap,c465575b-0b61-4908-a241-8180b23fac39,"separate, far",1205,separate,Claude,,,"Smittle Fire, 5.3 acres","PICKETT, 6822.3 acres",21.9,8
+calfire,d45df9b2-8dc5-4d88-864b-f3a842c8a2fc,wfigs,af1f1da6-6800-4ca1-b7b1-bc7e80265166,same,555,same,Claude,,,"Laguna Fire, 83 acres","Laguna, 66.5 acres",0.0,0
+calfire,e68315fd-ee43-4666-baaf-5d02e7c741c2,wfigs,53b0dcdd-5456-4355-9614-824cf2e3e438,review,62,same,Claude,,,"Boneyard Fire, 227 acres","BONEYARD 2, 226 acres",0.0,0
+calfire,c594e5d5-06d5-4f9a-bd37-f2280f9af8f1,frap,ae1671a9-34a9-487f-ad43-9cc0b20809c0,review,62,same,Claude,,,"Springs Fire, 50 acres","SPRINGS 3, 49.9 acres",0.0,1
+calfire,04a5ac6f-f585-4327-8632-c9a152fb4f1f,frap,145430d4-9d55-49dd-9010-79f47f4b9c1f,review,62,same,Claude,,start day differs by 2,"Monte Fire, 1495 acres","MONTE, 1051.1 acres",0.0,2
+calfire,426e587d-404d-43dc-a013-913bc5a1f41f,frap,d94bcc9e-7e65-43e4-b082-0f7c744288f7,review,62,same,Claude,,,"Scissors Fire, 68 acres","SCISSORS 2, 68.1 acres",0.0,0
+calfire,c9714e61-62c3-42a3-ac4b-2f9e1ed09b94,wfigs,efcaef52-8e7a-4c50-8839-aac8c74e4426,"separate, far",1205,separate,Claude,,,"Grande Fire, 30.3 acres","MARTINS, 1 acres",21.0,-3
+calfire,20c16664-f935-4302-82fc-7da0f9bfc53f,wfigs,df5911c1-b4ea-469a-a704-a9dcbfec33bc,review,62,same,Claude,,,"4-1 Fire, 230 acres","4-1 LAUER, 255.5 acres",0.5,0
+calfire,588fcef3-7626-44c3-ab26-83f2ef19111c,frap,58f2c42f-c861-4162-997a-91ca5466b775,same,555,same,Claude,,,"Frazier Fire, 105 acres","FRAZIER, 109.9 acres",0.2,0
+calfire,04e9f4df-71c5-44e7-af1d-82e24f1c1933,frap,7e9e29aa-389d-4a09-9d63-d27d87c55a06,review,62,same,Claude,,AQUADUCT is a misspelling,"Aqueduct Fire, 14 acres","AQUADUCT, 13.8 acres",5.1,0
+calfire,34e4304f-08ba-4f21-a702-4194334667d8,wfigs,5ba3ed31-2936-4f1a-a5c2-ed27cd609007,same,555,same,Claude,,,"Sliger Fire, 14.4 acres","SLIGER, 14.4 acres",1.3,0
+calfire,bdc85ac3-5b32-41f9-9731-2ed55ae7fb8f,frap,f13fa057-f231-4395-a4fd-ffd45a64b558,same,555,same,Claude,,,"Reef Fire, 335 acres","REEF, 336.4 acres",0.0,1
+calfire,a5bbfa60-7ac3-4bb2-95fc-3122598ea125,frap,b2c72852-8a15-443f-a705-d23a614c7ccb,"separate, near",48,separate,Claude,,,"Raven Fire, 10.2 acres","HEAVEN, 19 acres",18.6,-5
+calfire,2be4f2a6-19d4-490e-8648-1acbea88a198,wfigs,7a411c93-a4a4-4b1d-aa45-8691abbdfe77,"separate, near",48,same,Claude,,location says Klamath Dutch Road,"River Fire, 16 acres","DUTCH, 24 acres",1.0,0
+calfire,5e349d97-2863-4b52-a2ed-0f4560d8b1cf,wfigs,44732838-6820-41a3-9880-76b354f952b5,review,62,same,Claude,,,"Steele Fire, 28 acres","STEELE 2, 28 acres",0.0,0
+calfire,3c0ac68e-5cec-4c96-a322-18bc6e43992c,frap,774ed9cc-a5c7-4630-a8a6-7534f1ca1dd3,same,555,same,Claude,,,"Hawick Fire, 51 acres","HAWICK, 50.6 acres",0.0,0
+calfire,28aa78f0-0642-465e-8ad5-e6a6a7fc328b,wfigs,7aaa913f-9b4c-4e78-9a90-674c3f7beca7,same,555,same,Claude,,,"Brook Fire, 502 acres","BROOK, 502 acres",0.0,0
+calfire,d01f8246-e27f-421e-b342-58d949af2209,wfigs,460b2eeb-e5c9-4fa2-84ae-53046070c66c,"separate, near",48,separate,Claude,,,"Sandy Fire, 21 acres","W SANDY MUSH RD ATWATER, 3 acres",12.3,-1
+calfire,4eef0191-65aa-46a0-8227-d1553896a5b0,frap,ad7a2d84-ff9a-4c89-95ee-b13c0fdae28e,same,555,same,Claude,,,"Border Fire, 25 acres","BORDER, 16.9 acres",0.0,0
+calfire,8dcc0ed8-641f-4b85-b853-9ed4473f5e51,frap,c7ad1f4d-71fb-4008-bc4f-ff5f75429340,review,62,unsure,Claude,,CAL FIRE seems to list this fire twice,"Ncfr3 4 Fire, 80 acres","LILAC 2, 80.5 acres",0.0,0
+calfire,814f890b-75ab-443d-9cdf-badffd41e9f9,frap,cc27309f-db61-440e-bf91-e89f4cb1e032,same,555,same,Claude,,,"Coach Fire, 13.4 acres","COACH, 13.6 acres",1.2,0
+calfire,f1305f68-6b22-4851-9448-6f1c209f9f21,wfigs,6b1ffcfb-ad90-4ea2-9e18-a26c60fa597f,"separate, near",48,separate,Claude,,,"Mines Fire, 282 acres","GREEN, 4 acres",0.0,0
+calfire,ce840fb1-e2d2-4b9a-bc9c-fbe67dbddb7f,wfigs,5d65edfe-090d-4131-a4e5-060a6f8ebf53,review,62,same,Claude,,,"R-3 Fire, 500 acres","R-3 WILLOW, 147 acres",0.7,0
+calfire,bb9b7499-20f7-4511-879f-b9b14c82f146,frap,6817a72c-90cf-4cd4-8f26-2b9622f1f140,"separate, near",48,separate,Claude,,,"F22 Fire, 10 acres","SALT, 25553.5 acres",0.0,0
+calfire,805b0f33-c6d9-4aa4-b3c1-e067b490bed6,wfigs,70f2b892-2095-4107-b7e5-fac395ba9d8d,same,555,same,Claude,,,"Laporte Fire, 15 acres","LAPORTE, 14.9 acres",0.4,0
+calfire,f967b9d0-6970-4f20-bccc-3c8df66cd38e,wfigs,63b5e8aa-13b1-451f-9648-1c2c6dccae1a,same,555,same,Claude,,,"Runner Fire, 88.4 acres","RUNNER, 88 acres",0.0,0
+calfire,3ddaa74b-f795-4e8d-8e53-d837f98be748,frap,cd8f6603-2fde-47c0-b034-3e443b4aa141,same,555,same,Claude,,,"Hudson Fire, 616 acres","HUDSON, 610.8 acres",0.0,1
+calfire,d3407a0a-c308-4e10-a15f-08495b10f278,wfigs,1839e996-cb85-4d68-845a-fa8367df7dd8,same,555,same,Claude,,,"Tusil Fire, 820 acres","TUSIL, 820 acres",0.0,0
+calfire,f77059ce-71e5-429e-867c-3cb616e94659,wfigs,092a6442-1660-4eac-83cc-8d1e8292370f,review,62,same,Claude,,"same spot, start differs by 3 days","Garden Fire, 16 acres","GARDEN, 14 acres",0.0,-3
+calfire,78a75770-7abe-41cb-be5b-98b04750d43f,frap,c3b9df18-fc72-4c48-9eff-fe9f09116583,same,555,same,Claude,,,"Juniper Fire, 49 acres","JUNIPER, 56.7 acres",0.0,0
+calfire,914e88e1-6397-481c-913f-c99cbd6db94e,frap,ae6d8833-b8ff-4ce5-9bba-d1f6ee42e365,"separate, far",1205,separate,Claude,,,"Dillon Fire, 11929 acres","LOG, 1169.7 acres",24.5,1
+calfire,bb9b7499-20f7-4511-879f-b9b14c82f146,frap,6710a452-32da-402d-b6aa-5785eb412e90,"separate, near",48,separate,Claude,,,"F22 Fire, 10 acres","PARK, 14.9 acres",0.5,0
+calfire,99c6e291-683f-4922-88b8-deb713154b5e,wfigs,ab40fb44-5fed-488f-beeb-69585f71f17f,"separate, far",1205,separate,Claude,,,"R-10 Fire, 100 acres","DEEP, 2.9 acres",20.4,-4
+calfire,da5d92f0-bdba-46d6-bd78-857153ff630c,frap,f624e8ac-1ecf-43f1-bef6-e4e7494f8393,same,555,same,Claude,,,"Farm Fire, 14.5 acres","FARM, 13.7 acres",0.1,0
+calfire,6568707c-d456-47e3-8919-27f6dd6d1167,frap,6cff149c-df2e-4f1c-a522-d8dad00aba95,"separate, near",48,separate,Claude,,,"4-1 Fire, 7.6 acres","BROWN, 166.7 acres",2.0,0
+calfire,c7565eb5-c12d-4401-ae8f-aeb3cc41b605,wfigs,9946eef5-d1da-493b-9915-823bce2b19f5,review,62,same,Claude,,,"W-2 Fire, 24.7 acres","W-2 FITZHUGH, 24.7 acres",2.6,0
+calfire,9ebacc83-5d1a-4ef4-b62d-65792274abb6,frap,b2c72852-8a15-443f-a705-d23a614c7ccb,same,555,same,Claude,,,"Heaven Fire, 20.1 acres","HEAVEN, 19 acres",0.0,0
+calfire,85af7553-a237-4ce6-921b-e9d46a86bbce,wfigs,ea395d39-2f9a-424a-b7f4-8d9ccb5831ff,"separate, near",48,separate,Claude,,,"6-5 Fire, 7037 acres","6-6, 8.5 acres",18.3,0
+calfire,6b89b685-6a60-49dd-81ea-f33ec5dfa215,frap,f08d01ac-61c7-44a6-b507-984f734156d2,review,62,same,Claude,,,"Run Fire, 420 acres","RUN, 420 acres",9.5,0
+calfire,21d53170-b5d9-4fb2-a771-73e47c76bafb,wfigs,db41ad24-050b-4942-b3c1-a9cd227c17ee,"separate, near",48,separate,Claude,,,"Border 6 Fire, 2525 acres","BORDER 5, 0 acres",22.8,-1
+calfire,ce840fb1-e2d2-4b9a-bc9c-fbe67dbddb7f,frap,23a03bf0-c6f9-490d-ba3a-bf50dff91e76,review,62,same,Claude,,,"R-3 Fire, 500 acres","R-3 WILLOW, 144.5 acres",0.7,0
+calfire,cc87b46f-ddbb-4527-bee3-e7b960a30773,wfigs,e49b8ca5-cf51-436a-88de-cc0c70976a77,"separate, far",1205,separate,Claude,,,"Elephant Fire, 13930 acres","IRON, 0.1 acres",28.7,0
+calfire,c8df0d76-a014-495f-be50-250593d901ef,wfigs,76f93d67-f470-49e7-a757-ddca9d5e1ed7,same,555,same,Claude,,,"Mariposa Fire, 12 acres","MARIPOSA, 11.9 acres",0.1,0
+calfire,8ea1537d-2560-4d08-bfe0-060cf5275e54,frap,b204e3c2-574b-438e-b320-a7ec1914ab2f,same,555,same,Claude,,,"Olivas Fire, 11 acres","OLIVAS, 30.1 acres",1.0,0
+calfire,f77059ce-71e5-429e-867c-3cb616e94659,frap,0a2533b0-66a5-4217-9446-84daaf9294fb,review,62,same,Claude,,"same spot, start differs by 3 days","Garden Fire, 16 acres","GARDEN, 17.2 acres",0.0,-2
+calfire,b228fa71-e2c7-4b82-aa46-cefd7f2149fb,frap,2a001657-e0d8-4ee2-aee5-602910ee4cef,"separate, near",48,unsure,Claude,,"same spot, different name","Branch 2 Fire, 28 acres","HIGH, 35.7 acres",0.0,1
+calfire,ca0402e9-9abd-4463-8187-074d9fcab146,wfigs,a40f8183-0002-4382-b228-a5608848b67c,same,555,same,Claude,,,"Gun Fire, 11 acres","GUN, 11 acres",0.0,0
+calfire,38072cab-1319-4e37-8cf7-eff12add7f41,wfigs,3aa33364-e4cd-4073-a602-3e03e6e6d1b1,"separate, far",1205,separate,Claude,,,"Ramona Fire, 10 acres","MTZ/BDU/691A, 0 acres",29.9,-2
+calfire,5da4a983-58e7-49ad-b5fd-0be908b61d1d,wfigs,f4126598-163c-4ca4-8ded-ccf7ca4d2a89,review,62,separate,Claude,,,"Salt Fire, 25579 acres","SALT 14-3, 10 acres",0.0,1
+calfire,c3f6d925-9839-4139-baad-2765138f45db,frap,6817a72c-90cf-4cd4-8f26-2b9622f1f140,"separate, near",48,separate,Claude,,,"Park Fire, 25 acres","SALT, 25553.5 acres",1.8,0
+calfire,12d20e32-91dc-4b6a-8e69-2adff3634ee2,wfigs,869ac428-d84d-47f0-be7b-3e9ace965ae0,same,555,same,Claude,,,"Inspiration Fire, 23.4 acres","INSPIRATION, 23.4 acres",0.0,0
+calfire,a2cadcf4-8cff-4e1d-9ace-416a54322d13,wfigs,cc6e4048-cf9d-492a-a6cd-2d6debbf7ddc,same,555,same,Claude,,,"Stoney Fire, 79 acres","STONEY, 79 acres",1.1,0
+calfire,404ad26e-a248-4c56-b35d-5a5c6f9ec3e3,wfigs,840af67c-5803-4349-a9f8-a7a468b1b6fa,"separate, far",1205,separate,Claude,,,"Sand Fire, 78 acres","SOLAR, 0.9 acres",29.6,-1
+calfire,3b0d8af8-f3c9-4629-8735-641d9f6af3e7,frap,73730f90-5d60-4850-98c2-2431c4284cd7,"separate, far",1205,separate,Claude,,,"Sunset Fire, 42.8 acres","PALISADES, 23448.9 acres",13.6,-1
