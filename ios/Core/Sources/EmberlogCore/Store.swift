@@ -181,6 +181,10 @@ public actor Store {
         }
     }
 
+    public func savedAt(_ name: String) throws -> Date? {
+        try db.run("SELECT saved_at FROM document WHERE name = ?", .text(name)).first?.double("saved_at").map(Date.init(timeIntervalSince1970:))
+    }
+
     /// Decoding a few megabytes happens here, away from the screen's thread.
     public func document<T: Decodable & Sendable>(_ name: String, as type: T.Type) throws -> T? {
         try document(name).map { try Wire.decode(type, $0.body) }
