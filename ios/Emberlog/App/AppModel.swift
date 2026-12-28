@@ -11,6 +11,8 @@ final class AppModel {
     private(set) var weather: WeatherGrid?
     private(set) var spread: SpreadRuns?
     private(set) var checks: Checks?
+    private(set) var now: Now?
+    private(set) var places: [SavedPlace] = []
     private(set) var loaded = false          // the phone's own storage has been read at least once
     private(set) var syncing = false
     private(set) var lastSync: Date?
@@ -82,6 +84,7 @@ final class AppModel {
                 if case SyncError.noAnswer = error { noAnswer = true } else { noAnswer = false }
             }
             await refresh()
+            await tellNews()
         } while savedDuringSync && syncError == nil
         failures = syncError == nil ? 0 : failures + 1
         let pause = failures == 0 ? 60 : min(60, 5 << min(failures - 1, 4))  // 5, 10, 20, 40, then 60 seconds
@@ -93,6 +96,8 @@ final class AppModel {
         do {
             (fires, reports) = (try await store.fires(), try await store.reports())
             (lastSync, deviceId) = (try await store.lastSync(), try await store.deviceId())
+            places = try await store.places()
+            if let new = try await changed("now", Now.self) { now = new }
             if let new = try await changed("checks", Checks.self) { checks = new }  // small, so it does not wait for the weather
             if let new = try await changed("risk", RiskGrid.self) { weather = await Self.prepare(new) }
             if let new = try await changed("spread", SpreadRuns.self) { spread = new }
@@ -110,6 +115,23 @@ final class AppModel {
     }
 
     @concurrent private static func prepare(_ grid: RiskGrid) async -> WeatherGrid { WeatherGrid(grid) }
+
+    // MARK: - places
+
+    func save(places new: [SavedPlace]) async {
+        do { try await store.save(places: new); places = new } catch { storageError = error.localizedDescription }
+        await tellNews()
+    }
+
+    private func tellNews() async {
+        guard let now, let news = try? await store.untold(now, at: .now) else { return }
+        await Notify.shared.send(news)
+    }
+
+    func townEdge(at p: Coordinate) -> String? {
+        guard let weather, let checks, checks.fits(weather), let i = weather.square(at: p), let kind = checks.townEdge[i] else { return nil }
+        return ["Wild land", "Town meets wild land", "Town", "Little that burns"][kind]
+    }
 
     // MARK: - reports
 
@@ -148,4 +170,10 @@ final class AppModel {
     }
 
     func downloadDetail(_ fire: UUID) async throws { try await engine.detail(fire) }
+
+    /// The flights over one fire: the newest list if there is signal, else the saved one.
+    func flights(_ fire: UUID) async -> [FlightOutline] {
+        try? await engine.outlines(fire)
+        return (try? await store.document("outlines/\(fire.uuidString)", as: FlightOutlines.self))?.outlines ?? []
+    }
 }

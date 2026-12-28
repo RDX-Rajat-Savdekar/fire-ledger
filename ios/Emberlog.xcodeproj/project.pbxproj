@@ -43,7 +43,7 @@
 			CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1; ENABLE_PREVIEWS = YES;
 			GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Info.plist; INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 			INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-			INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "To place a field report where you are standing. Only used when you ask for it.";
+			INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "To place a field report or a saved place where you are standing. Only used when you ask for it.";
 			LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 			PRODUCT_BUNDLE_IDENTIFIER = local.emberlog.app; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; TARGETED_DEVICE_FAMILY = 1; }; };
 		E00000000000000000000081 /* Release */ = {isa = XCBuildConfiguration; name = Release; buildSettings = {
@@ -51,7 +51,7 @@
 			CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1; ENABLE_PREVIEWS = YES;
 			GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Info.plist; INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 			INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-			INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "To place a field report where you are standing. Only used when you ask for it.";
+			INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "To place a field report or a saved place where you are standing. Only used when you ask for it.";
 			LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 			PRODUCT_BUNDLE_IDENTIFIER = local.emberlog.app; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; TARGETED_DEVICE_FAMILY = 1; }; };
 		E00000000000000000000082 /* Debug */ = {isa = XCBuildConfiguration; name = Debug; buildSettings = {

@@ -82,7 +82,7 @@ def create_app(url: str = db.URL) -> FastAPI:
         """A finished document as stored. A phone that already has this version gets 304 and no body."""
         row = conn.execute("SELECT etag FROM published WHERE name = %s", (name,)).fetchone()
         if not row:
-            raise HTTPException(404, "not imported yet: run python -m fireledger.risk")
+            raise HTTPException(404, f"not imported yet: run python -m fireledger.{'live' if name == 'now' else 'risk'}")
         # A proxy or the compressor may turn "x" into W/"x"; both name the same content.
         if known and row[0] in (tag.strip().removeprefix("W/") for tag in known.split(",")):
             return Response(status_code=304, headers={"ETag": row[0]})
@@ -104,5 +104,9 @@ def create_app(url: str = db.URL) -> FastAPI:
     @app.get("/v1/checks", operation_id="getChecks", response_model=wire.Checks, responses=documents)
     def get_checks(conn: Conn, known: Known = None):
         return document("checks", conn, known)
+
+    @app.get("/v1/now", operation_id="getNow", response_model=wire.Now, responses=documents)
+    def get_now(conn: Conn, known: Known = None):
+        return document("now", conn, known)
 
     return app

@@ -9,6 +9,7 @@ nonisolated struct MapShape: Equatable {
         case half                  // simulated, at least half of the runs agree
         case mapped                // the real outline
         case seen                  // squares where satellites saw new fire
+        case warning               // the zone of an official warning
         case picked                // the tapped square
     }
     var id: String
@@ -17,7 +18,7 @@ nonisolated struct MapShape: Equatable {
 }
 
 nonisolated struct MapPin: Equatable {
-    enum Kind: Equatable { case fire, start, report(FieldReport.State) }
+    enum Kind: Equatable { case fire, start, home, report(FieldReport.State) }
     var id: String
     var title: String
     var place: Coordinate
@@ -195,6 +196,7 @@ struct FireMap: UIViewRepresentable {
             v.titleVisibility = .adaptive
             switch pin.kind {
             case .fire: (v.glyphImage, v.markerTintColor) = (UIImage(systemName: "flame.fill"), UIColor(hex: 0xA83A34))
+            case .home: (v.glyphImage, v.markerTintColor) = (UIImage(systemName: "house.fill"), UIColor(hex: 0x1F5FA8))
             case .start: (v.glyphImage, v.markerTintColor) = (UIImage(systemName: "star.fill"), .darkGray)
             case .report(let state):
                 v.glyphImage = UIImage(systemName: state.icon)
@@ -277,6 +279,8 @@ nonisolated final class ShapeRenderer: MKMultiPolygonRenderer {
             strokeColor = paper
             lineWidth = 4
             lineJoin = .round
+        case .warning:
+            fillColor = UIColor(hex: 0xE08A1E).withAlphaComponent(0.25)
         case .seen:
             strokeColor = ink
             lineWidth = 2
@@ -288,12 +292,12 @@ nonisolated final class ShapeRenderer: MKMultiPolygonRenderer {
 
     override func draw(_ mapRect: MKMapRect, zoomScale: MKZoomScale, in context: CGContext) {
         super.draw(mapRect, zoomScale: zoomScale, in: context)
-        guard look == .half || look == .mapped, let path else { return }
-        if look == .half { hatch(path, spacing: 8 / zoomScale, color: ink.withAlphaComponent(0.55).cgColor, in: context) }
+        guard look == .half || look == .mapped || look == .warning, let path else { return }
+        if look != .mapped { hatch(path, spacing: 8 / zoomScale, color: ink.withAlphaComponent(0.55).cgColor, in: context) }
         context.addPath(path)
         context.setStrokeColor(ink.cgColor)
         context.setLineJoin(.round)
-        context.setLineWidth((look == .half ? 1.2 : 2) / zoomScale)
+        context.setLineWidth((look == .mapped ? 2 : 1.2) / zoomScale)
         if look == .mapped { context.setLineDash(phase: 0, lengths: [7 / zoomScale, 4 / zoomScale]) }
         context.strokePath()
     }

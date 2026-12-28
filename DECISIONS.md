@@ -194,3 +194,28 @@ Alternatives: the phone computes classes. Reason: one place decides the limits. 
 ## Five tabs, with Sync inside Reports (status: proposed)
 Choice: Sync opens from a button in Reports, and the Reports badge counts reports that wait or need a decision.
 Alternatives: six tabs, which iPhone folds into "More". Change if: people cannot find Sync.
+
+## Live data comes through our server, every five minutes (status: proposed)
+Choice: a small program asks the National Weather Service and the federal fire list (WFIGS) and publishes one document, `/v1/now`.
+Alternatives: each phone asks the agencies. Reason: one polite caller instead of thousands, and one place to fix when a feed changes.
+Each part carries the time it was checked; after 30 minutes the app says "not known" instead of "no warning". Change if: minutes are too slow.
+
+## A dispatch call is not a fire (status: proposed)
+Choice: a record counts as confirmed only with a real name, a size or an outline. The rest is listed apart and never causes a message.
+Reason: on 2026-12-28 the list held 21 open "fires" for the county; all 21 were bare call numbers, the oldest three days old.
+Cost: a real fire is missed until someone names or sizes it. Change if: a source gives a better sign that a call is real.
+
+## Saved places never leave the phone (status: proposed)
+Choice: the phone downloads every warning and fire for the county and compares them itself. Alternatives: send the place, get matching alerts.
+Reason: a server that knows where people live must protect it. Cost: no push message while the app is closed, only when iOS lets it check.
+Change if: reliable alerts matter more; that needs a push service and sign-in.
+
+## A warning without a known shape covers "maybe" (status: proposed)
+Choice: if one zone's shape is missing, the app says "exact area not known" and still sends a message. Reason: a false "you are outside" is worse.
+
+## Growth shows what was flown, nothing between (status: proposed)
+Choice: step from flight to flight with the time between them. Alternatives: a smooth animation. Reason: that would invent a fire nobody measured.
+
+## Replay is one tab, apart from Now (status: proposed)
+Choice: weather and spread of January 2025 sit together under "Replay", with "Not live" on screen. Reason: five tabs is the limit, and an old map must
+never look like today's.
