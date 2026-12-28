@@ -195,6 +195,19 @@ public actor Store {
                    .text(name), etag.map { .text($0) } ?? .null, .blob(body), .double(now().timeIntervalSince1970))
     }
 
+    // MARK: - places, only ever on this phone
+
+    public func places() throws -> [SavedPlace] { try document("places", as: [SavedPlace].self) ?? [] }
+    public func save(places: [SavedPlace]) throws { try save("places", etag: nil, body: Wire.encode(places)) }
+
+    /// What the person has not been told yet, marked as told. When a situation ends it is forgotten, so its return is news again.
+    public func untold(_ now: Now, at time: Date) throws -> [News] {
+        let current = try places().flatMap { $0.news(now, at: time) }
+        let told = Set(try document("told", as: [String].self) ?? [])
+        try save("told", etag: nil, body: Wire.encode(current.map(\.key)))
+        return current.filter { !told.contains($0.key) }
+    }
+
     public func deviceId() throws -> String {
         if let known = try meta("device_id") { return known }
         let made = "phone-" + UUID().uuidString.prefix(8).lowercased()

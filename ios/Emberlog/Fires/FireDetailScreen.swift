@@ -9,6 +9,7 @@ struct FireDetailScreen: View {
     @State private var savedAt: Date?
     @State private var problem: String?
     @State private var loading = true
+    @State private var flights: [FlightOutline] = []
 
     var body: some View {
         if let fire = model.fires.first(where: { $0.id == id }) {
@@ -19,6 +20,11 @@ struct FireDetailScreen: View {
                     LabeledContent("Start", value: fire.startText)
                     LabeledContent("County", value: fire.county ?? "Not reported")
                     if fire.needsReview { Label("Another record might be this same fire. A person has not decided yet.", systemImage: "questionmark.circle") }
+                }
+                if !flights.isEmpty {
+                    Section {
+                        NavigationLink { GrowthScreen(name: fire.name, flights: flights) } label: { Label("Growth, \(flights.count) \(flights.count == 1 ? "flight" : "flights")", systemImage: "airplane") }
+                    }
                 }
                 facts
                 damage(fire)
@@ -38,6 +44,7 @@ struct FireDetailScreen: View {
         do { try await model.downloadDetail(id); problem = nil } catch { problem = error.localizedDescription }
         if let fresh = await model.savedDetail(id) { (detail, savedAt) = fresh }
         loading = false
+        flights = await model.flights(id)
     }
 
     private func map(_ fire: Fire) -> some View {

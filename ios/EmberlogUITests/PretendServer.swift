@@ -62,7 +62,8 @@ final class PretendServer: @unchecked Sendable {  // every property is touched o
             page["reports"] = Array(reports.values)
             return (200, page)
         }
-        if ["/v1/risk", "/v1/spread", "/v1/checks"].contains(path) { return (200, try fixture(String(path.dropFirst(4)))) }
+        if ["/v1/now", "/v1/risk", "/v1/spread", "/v1/checks"].contains(path) { return (200, try fixture(String(path.dropFirst(4)))) }
+        if path.hasSuffix("/outlines") { return (200, try fixture("outlines")) }
         if path.hasPrefix("/v1/fires/") { return (200, try fixture("fire")) }
         guard path == "/v1/ops" else { return (404, ["detail": "no such page"]) }
         let push = try JSONSerialization.jsonObject(with: body) as! [String: Any]

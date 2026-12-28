@@ -9,7 +9,7 @@ from fireledger import wire
 from fireledger.api import create_app
 
 FIXTURES = Path(__file__).parents[1] / "ios/Core/Tests/EmberlogCoreTests/Fixtures"
-MODELS = {"changes": wire.Changes, "fire": wire.FireDetail, "risk": wire.RiskGrid, "spread": wire.SpreadRuns, "checks": wire.Checks}
+MODELS = {"changes": wire.Changes, "fire": wire.FireDetail, "risk": wire.RiskGrid, "spread": wire.SpreadRuns, "checks": wire.Checks, "now": wire.Now, "outlines": wire.FlightOutlines}
 
 
 @pytest.mark.parametrize("name", MODELS)

@@ -261,5 +261,38 @@ class Checks(BaseModel):
     test_days: list[TestDay]
 
 
+class Warning(BaseModel):
+    """An official message from the National Weather Service, in its own words."""
+    id: str
+    event: str
+    headline: str
+    area: str
+    severity: str
+    starts_at: Time
+    ends_at: Time
+    advice: str | None
+    geometry: Geometry | None = Field(description="null: the shape is unknown, so nobody may be told they are outside it")
+
+
+class LiveFire(BaseModel):
+    id: UUID
+    name: str
+    acres: float | None = Field(description="null when nobody reported a size")
+    contained_percent: float | None
+    started_at: Time | None
+    updated_at: Time | None
+    confirmed: bool = Field(description="It has a name, a size or an outline. false: only a dispatch call, which may be nothing")
+    geometry: Geometry
+    outline: Geometry | None
+
+
+class Now(BaseModel):
+    """Copied from official feeds. Each part says when it was last checked; an old time means a feed or this server is failing."""
+    warnings_checked_at: Time | None
+    warnings: list[Warning]
+    fires_checked_at: Time | None
+    fires: list[LiveFire]
+
+
 class Problem(BaseModel):
     detail: str

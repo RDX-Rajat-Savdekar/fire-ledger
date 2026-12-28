@@ -28,7 +28,7 @@ public enum SyncError: Error, LocalizedError, Equatable {
     }
 }
 
-/// Talks to the one server. Order of a sync: send what is waiting, fetch what changed, refresh the three documents.
+/// Talks to the one server. Order of a sync: send what is waiting, fetch what changed, refresh the four documents.
 public actor SyncEngine {
     public static let losAngelesCounty = "-119,32.7,-117.6,34.9"  // west, south, east, north; includes Catalina
 
@@ -84,7 +84,7 @@ public actor SyncEngine {
     }
 
     private func documents() async throws {
-        for name in ["risk", "spread", "checks"] {
+        for name in ["now", "risk", "spread", "checks"] {
             do { try await refresh(name) } catch SyncError.refused(404) {}  // not imported yet; the screen says so
         }
     }
@@ -97,6 +97,7 @@ public actor SyncEngine {
         if code == 304 { return }
         guard code == 200 else { throw SyncError.refused(code) }
         switch name {  // never keep a broken one
+        case "now": _ = try read(Now.self, body)
         case "risk": _ = try read(RiskGrid.self, body)
         case "spread": _ = try read(SpreadRuns.self, body)
         default: _ = try read(Checks.self, body)
@@ -110,6 +111,14 @@ public actor SyncEngine {
         guard code == 200 else { throw SyncError.refused(code) }
         _ = try read(FireDetail.self, body)
         try await store.save("fire/\(fire.uuidString)", etag: nil, body: body)
+    }
+
+    /// How one fire grew, flight by flight. Kept like `detail`.
+    public func outlines(_ fire: UUID) async throws {
+        let (body, code) = try await call(URLRequest(url: server.appending(path: "v1/fires/\(fire.uuidString.lowercased())/outlines")))
+        guard code == 200 else { throw SyncError.refused(code) }
+        _ = try read(FlightOutlines.self, body)
+        try await store.save("outlines/\(fire.uuidString)", etag: nil, body: body)
     }
 
     private func call(_ request: URLRequest) async throws -> (Data, Int) {
