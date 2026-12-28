@@ -150,5 +150,116 @@ class FireDetail(FireFields):
     needs_a_person: list[OpenQuestion]
 
 
+class Layer(BaseModel):
+    name: Literal["ffwi", "gust_ms", "wind_ms", "rh", "temp_c", "wind_from_deg"]
+    unit: str
+    label: str
+    meaning: str
+    values: list[list[float | None]] = Field(description="values[hour][point]. null: missing, never zero")
+
+
+class RiskGrid(BaseModel):
+    """Forecast weather for every 1 km square and hour. Not a prediction that a fire will start."""
+    source: str
+    times: list[Time]
+    issued: list[Time | None] = Field(description="When the forecast for each hour was made")
+    corners: list[float] = Field(description="longitude, latitude, longitude, latitude, ...")
+    cell_ids: list[int]
+    cell_corners: list[int] = Field(description="Four places in the list of corners for each square, in order around it")
+    cell_points: list[int] = Field(description="Which 3 km forecast point each square uses")
+    layers: list[Layer]
+
+
+class Outline(BaseModel):
+    kind: Literal["reached", "half"] = Field(description="reached: nearly all runs (9 in 10) burned it during this hour and not "
+                                             "before. half: at least half of the runs burned it by this hour")
+    hour: int = Field(description="Hours after the start, from 1")
+    geometry: Geometry
+
+
+class SpreadRun(BaseModel):
+    fire_id: UUID = Field(description="The same id as in /v1/changes, where the mapped outline is")
+    name: str
+    start: Time
+    lon: float
+    lat: float
+    hours: int
+    runs: int
+    issued: list[Time]
+    nearly_all_ha: list[float] = Field(description="Total area by the end of each hour")
+    half_ha: list[float]
+    warnings: list[str]
+    outlines: list[Outline]
+
+
+class NotSimulated(BaseModel):
+    fire_id: UUID
+    name: str
+    reason: str
+
+
+class SpreadRuns(BaseModel):
+    source: str
+    runs: list[SpreadRun]
+    not_simulated: list[NotSimulated] = Field(description="Fires that were tried and refused, with the reason")
+
+
+class Ranking(BaseModel):
+    """How well one score sorts squares. Ranking: the chance that a burning square scores above another one that day; 0.5 is a coin toss."""
+    label: str
+    trained: bool = Field(description="false: a simple score nobody trained")
+    top_share: float = Field(description="Part of the burning squares inside the riskiest 5% of all squares and days")
+    small_days: float
+    big_days: float
+
+
+class SpreadCheck(BaseModel):
+    name: str
+    hours: float
+    model_overlap: float = Field(description="Shared area divided by combined area, on newly burned ground")
+    ring_overlap: float = Field(description="The same for a plain ring of equal area")
+    seen_ha: float = Field(description="Newly burned ground seen by satellites")
+    model_ha: float = Field(description="New ground burned by at least half of the runs")
+    town_share: float | None = Field(description="Part of the missed ground that is mapped as town. null: nothing was missed")
+
+
+class SaidAndBurned(BaseModel):
+    said: float = Field(description="Average part of the runs that burned this ground")
+    burned: float = Field(description="Part of this ground where satellites saw fire")
+
+
+class WindCheck(BaseModel):
+    label: str
+    hours: int
+    measured_ms: float
+    forecast_ms: float
+
+
+class TestDay(BaseModel):
+    day: date
+    classes: list[int | None] = Field(description="One per cell: 0 under 0.1%, 1 to 0.5%, 2 to 2%, 3 to 5%, 4 above. null: no prediction")
+    burned: list[int] = Field(description="Places in the list of cells where fire was newly seen that day")
+
+
+class Checks(BaseModel):
+    """How good the forecasts were, measured on past fires. Nothing here is live."""
+    source: str
+    days: int
+    burning: int = Field(description="Newly burning squares, counted once per day")
+    two_day_share: float = Field(description="Part of them on the two biggest days")
+    big_day_squares: int
+    small_days: int
+    big_days: int
+    rankings: list[Ranking]
+    spread: list[SpreadCheck]
+    reliability: list[SaidAndBurned]
+    wind: list[WindCheck]
+    detections: int
+    detections_without_snpp: int = Field(description="Left when the satellite that stopped in November 2026 is taken out")
+    cell_ids: list[int]
+    town_edge: list[int | None] = Field(description="One per cell: 0 wild land, 1 town meets wild land, 2 town, 3 little that burns")
+    test_days: list[TestDay]
+
+
 class Problem(BaseModel):
     detail: str

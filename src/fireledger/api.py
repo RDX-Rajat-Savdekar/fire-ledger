@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.middleware.gzip import GZipMiddleware
 from psycopg_pool import ConnectionPool
 
@@ -77,5 +77,32 @@ def create_app(url: str = db.URL) -> FastAPI:
         if not fire:
             raise HTTPException(404, "no such fire")
         return fire
+
+    def document(name: str, conn, known: str | None) -> Response:
+        """A finished document as stored. A phone that already has this version gets 304 and no body."""
+        row = conn.execute("SELECT etag FROM published WHERE name = %s", (name,)).fetchone()
+        if not row:
+            raise HTTPException(404, "not imported yet: run python -m fireledger.risk")
+        # A proxy or the compressor may turn "x" into W/"x"; both name the same content.
+        if known and row[0] in (tag.strip().removeprefix("W/") for tag in known.split(",")):
+            return Response(status_code=304, headers={"ETag": row[0]})
+        etag, body = conn.execute("SELECT etag, body FROM published WHERE name = %s", (name,)).fetchone()
+        return Response(body, media_type="application/json", headers={"ETag": etag, "Cache-Control": "no-cache"})
+
+    documents = {304: {"description": "You already have this version"},
+                 404: {"model": wire.Problem, "description": "Nothing imported yet"}}
+    Known = Annotated[str | None, Header(alias="If-None-Match")]
+
+    @app.get("/v1/risk", operation_id="getRisk", response_model=wire.RiskGrid, responses=documents)
+    def get_risk(conn: Conn, known: Known = None):
+        return document("risk", conn, known)
+
+    @app.get("/v1/spread", operation_id="getSpread", response_model=wire.SpreadRuns, responses=documents)
+    def get_spread(conn: Conn, known: Known = None):
+        return document("spread", conn, known)
+
+    @app.get("/v1/checks", operation_id="getChecks", response_model=wire.Checks, responses=documents)
+    def get_checks(conn: Conn, known: Known = None):
+        return document("checks", conn, known)
 
     return app
