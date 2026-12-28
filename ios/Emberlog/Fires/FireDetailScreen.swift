@@ -64,7 +64,7 @@ struct FireDetailScreen: View {
                 if !rows.isEmpty {
                     Section {
                         ForEach(rows, id: \.self) { FactRow(fact: $0) }
-                    } header: { Text("\(title): \(rows.count) \(rows.count == 1 ? "source" : "sources")") } footer: {
+                    } header: { Text("\(title): \(rows.count) \(rows.count == 1 ? "value" : "values")") } footer: {
                         if let why = rows.first(where: \.chosen)?.reason { Text("Rule: \(why).") }
                     }
                 }
