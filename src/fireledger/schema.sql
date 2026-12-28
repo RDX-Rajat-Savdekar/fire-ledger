@@ -46,6 +46,10 @@ CREATE TABLE IF NOT EXISTS quarantine (
 );
 
 -- ---------- sync ----------
+-- Made once per database. A phone holding a cursor from a wiped database must start again, not skip ahead.
+CREATE TABLE IF NOT EXISTS server (one boolean PRIMARY KEY DEFAULT true CHECK (one), epoch uuid NOT NULL DEFAULT gen_random_uuid());
+INSERT INTO server DEFAULT VALUES ON CONFLICT DO NOTHING;
+
 CREATE SEQUENCE IF NOT EXISTS change_seq;
 
 -- Numbers must become visible in order, or a phone that has seen 42 never asks for a late 41.
