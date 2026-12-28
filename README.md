@@ -3,18 +3,20 @@
 **Agencies describe the same wildfire with different names, sizes and dates. This makes one record per fire, keeps every
 disagreement, and gets it to an iPhone that is often offline.**
 
-[![Three screens of the Emberlog app](ios/docs/overview.png)](demo/emberlog-demo.mp4)
+[![Three screens of the Emberlog app](ios/docs/overview.png)](https://cdn.jsdelivr.net/gh/RDX-Rajat-Savdekar/fire-ledger@main/demo/emberlog-demo.mp4)
 
-▶ **[Watch the app work, 100 seconds](demo/emberlog-demo.mp4)**
+| ▶ [Watch the app work, 100 seconds](https://cdn.jsdelivr.net/gh/RDX-Rajat-Savdekar/fire-ledger@main/demo/emberlog-demo.mp4) | ▶ [The idea explained, 100 seconds, with sound](https://cdn.jsdelivr.net/gh/RDX-Rajat-Savdekar/fire-ledger@main/demo/fire-ledger-explainer.mp4) |
+|---|---|
+| [![Play the demo](docs/media/watch-demo.png)](https://cdn.jsdelivr.net/gh/RDX-Rajat-Savdekar/fire-ledger@main/demo/emberlog-demo.mp4) | [![Play the explainer](docs/media/watch-explainer.png)](https://cdn.jsdelivr.net/gh/RDX-Rajat-Savdekar/fire-ledger@main/demo/fire-ledger-explainer.mp4) |
 
 | No signal? Write anyway | Two people, one report | How a fire grew |
 |---|---|---|
-| ![A report waits offline, then is sent](docs/media/offline.gif) | ![Both texts kept, a person decides](docs/media/conflict.gif) | ![Five flights over the Summit Fire](docs/media/growth.gif) |
+| <img src="docs/media/offline.gif" alt="A report waits offline, then is sent" width="250"> | <img src="docs/media/conflict.gif" alt="Both texts kept, a person decides" width="250"> | <img src="docs/media/growth.gif" alt="Five flights over the Summit Fire" width="250"> |
 | It waits, then is sent once | Both texts are kept, a person decides | Only what aircraft mapped, nothing invented between |
 
 | Is my home inside a warning? | The January 2025 windstorm | 10 simulated fires |
 |---|---|---|
-| ![A saved place gets a message](docs/media/alert.gif) | ![Fire weather hour by hour](docs/media/storm.gif) | ![Simulated Palisades fire](docs/media/spread.gif) |
+| <img src="docs/media/alert.gif" alt="A saved place gets a message" width="250"> | <img src="docs/media/storm.gif" alt="Fire weather hour by hour" width="250"> | <img src="docs/media/spread.gif" alt="Simulated Palisades fire" width="250"> |
 | Test data shown. The place never leaves the phone | Replay, not live | From [firerisk-la](https://github.com/RDX-Rajat-Savdekar/firerisk-la) |
 
 ## Who is right about the Eaton Fire?
