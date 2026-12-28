@@ -44,11 +44,25 @@ class FireFields(BaseModel):
     damage: Damage
     satellite: Satellite
     needs_review: bool = Field(description="true: another record might be the same fire and a person has not decided")
+    reported_location: Geometry | None = Field(
+        None, description="A point the agencies gave, often the nearest road junction. Not a precise origin.")
     changed_at: Time
 
 
 class Fire(FireFields):
     geometry: Geometry
+
+
+class FlightOutline(BaseModel):
+    seen_at: Time = Field(description="When the aircraft mapped it")
+    acres: float | None
+    source: str
+    geometry: Geometry
+
+
+class FlightOutlines(BaseModel):
+    fire_id: UUID
+    outlines: list[FlightOutline] = Field(description="Oldest first. Empty means no flight is known, not that the fire did not grow.")
 
 
 class Report(BaseModel):
@@ -110,7 +124,7 @@ class PushResult(BaseModel):
 
 
 class Fact(BaseModel):
-    field: Literal["name", "started_at", "acres", "county", "geom"]
+    field: Literal["name", "started_at", "acres", "county", "reported_location", "geom"]
     value: str
     chosen: bool
     reason: str

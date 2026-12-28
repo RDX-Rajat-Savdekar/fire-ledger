@@ -120,3 +120,10 @@ def test_misspelled_flight_joins_and_a_broken_outline_is_repaired(conn, save, tm
     assert len(fires(conn)) == 1
     assert conn.execute("SELECT count(*) FROM fire_member WHERE source = 'air'").fetchone() == (2,)
     assert conn.execute("SELECT geom_repaired FROM source_record WHERE source = 'wfigs'").fetchone() == (True,)
+
+
+def test_files_of_another_importer_are_left_alone(conn, save, tmp_path):
+    save("calfire-2025", [calfire()])
+    (tmp_path / "firerisk" / "x").mkdir(parents=True)
+    (tmp_path / "firerisk" / "x" / "manifest.json").write_text("{}")
+    assert [r["dataset"] for r in load.load_all(conn, tmp_path)] == ["calfire-2025"]

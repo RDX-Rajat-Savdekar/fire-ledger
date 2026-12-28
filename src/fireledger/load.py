@@ -76,6 +76,9 @@ def load_snapshot(conn: psycopg.Connection, folder: Path) -> dict:
 def load_all(conn: psycopg.Connection, root: Path = fetch.RAW) -> list[dict]:
     out = []
     for dataset in sorted(p.name for p in root.iterdir() if p.is_dir()):
+        if dataset.split("-")[0] not in adapters.ADAPTERS:  # raw files another importer reads
+            print(f"{dataset}: not a fire record source, left alone")
+            continue
         done = {r[0] for r in conn.execute("SELECT split_part(path, '/', 2) FROM raw_file WHERE path LIKE %s",
                                            (dataset + "/%",))}
         folders = fetch.snapshots(dataset, root)

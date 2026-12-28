@@ -222,3 +222,24 @@ def test_times_are_utc_whole_seconds_with_a_z(api):
 
 def test_an_action_with_a_nonsense_id_still_gets_an_answer(api):
     assert push(api, {"op_id": 7, "type": "create"})[0]["op_id"] is None
+
+
+def test_growth_comes_from_flights_only_and_oldest_first(api, conn, save, tmp_path):
+    from conftest import air, calfire, wfigs
+    from fireledger import load, merge
+    save("calfire-2025", [calfire()]), save("wfigs-2025", [wfigs()])
+    save("air-2026", [air("late", "2025-01-08T09:00:00+00:00", 90.0), air("early", "2025-01-08T06:00:00+00:00", 40.0),
+                      air("edited", "2025-02-20T00:00:00+00:00", 101.0, source="WFIGS")])
+    load.load_all(conn, tmp_path), merge.merge(conn)
+    [fire] = pull(api)["fires"]
+    out = api.get(f"/v1/fires/{fire['id']}/outlines").json()["outlines"]
+    assert [(o["seen_at"], o["acres"]) for o in out] == [("2025-01-08T06:00:00Z", 40.0), ("2025-01-08T09:00:00Z", 90.0)]
+    assert fire["reported_location"] == {"type": "Point", "coordinates": [-118.5, 34.1]}
+    said = [(f["source"], f["chosen"]) for f in api.get(f"/v1/fires/{fire['id']}").json()["facts"] if f["field"] == "reported_location"]
+    assert said == [("calfire", True), ("wfigs", False)]
+    assert api.get(f"/v1/fires/{uuid4()}/outlines").status_code == 404
+
+
+def test_no_reported_location_is_null(api, conn):
+    add_fire(conn)
+    assert pull(api)["fires"][0]["reported_location"] is None
