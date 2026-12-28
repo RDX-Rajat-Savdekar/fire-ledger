@@ -18,7 +18,12 @@ flowchart TD
     M -->|separate| G
     G --> P[(PostGIS)]
     P <-->|changes since N<br>actions with their own id| T[Offline phone]
+    X[firerisk-la<br>weather grid, fire spread] -->|copied once| P
 ```
+
+The iPhone app is in [ios/](ios/README.md): risk map, spread, fires, and field reports that work without signal.
+
+![Three screens of the app](ios/docs/overview.png)
 
 ## Run it
 
@@ -30,6 +35,7 @@ uv run python -m fireledger.load        # clean rows into PostGIS
 uv run python -m fireledger.merge       # one record per fire
 uv run python -m fireledger.evaluate    # how often is the matching right?
 uv run python -m fireledger.simulate    # phones on a bad network
+uv run python -m fireledger.risk        # optional: weather and spread from a running firerisk-la
 uv run pytest -q                        # needs only the database, no downloads
 ```
 
@@ -97,7 +103,9 @@ All fires for Los Angeles County: 88 fires, 55 KB compressed.
 
 - **There is no sign-in.** `device_id` is only a claim, and anyone who reaches the port can change any report. It listens on
   this computer only. Real accounts must come before any deploy.
-- There is no phone app yet, only a simulated one. No photos, no push alerts, no background sync.
+- The phone app was tried only in the simulator. No photos, no push alerts, no background sync.
+- A client that sends two edits of one report together can overwrite someone else's text: the first is a conflict, the second
+  fits by accident. The app sends one at a time; the server does not enforce it.
 - Tombstones and answered actions are kept forever. A real service would expire them.
 - One lock means one writer at a time. Fine for field reports; not measured under heavy load.
 - Satellite checks cover one box around Los Angeles in January 2025. Everywhere else says "not checked", never 0.

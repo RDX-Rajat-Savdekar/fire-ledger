@@ -8,6 +8,7 @@ nonisolated final class GridOverlay: NSObject, MKOverlay {
     struct Look: Sendable {
         var bands: [Int?]           // one per square; nil is missing
         var colors: [CGColor]       // one per band
+        var inks: [UIColor]         // text colour that can be read on that band
         var words: [String]         // written inside a square when zoomed in far enough
         var dark: Bool
     }
@@ -55,7 +56,7 @@ nonisolated final class GridRenderer: MKOverlayRenderer {
         context.setShouldAntialias(true)
         if let path = paths[missing] { hatch(path, spacing: 7 / zoomScale, color: UIColor.gray.cgColor, in: context) }
         if let side = visible.first.map({ grid.boxes[$0].width * zoomScale }), side > 64 {  // points on screen
-            write(visible, grid, look, size: 12 / zoomScale, in: context)
+            write(visible, grid, look, size: 17 / zoomScale, in: context)
         }
         MapProbe.drew(since: began, squares: visible.count)
     }
@@ -63,10 +64,9 @@ nonisolated final class GridRenderer: MKOverlayRenderer {
     private func write(_ squares: [Int], _ grid: GridOverlay, _ look: GridOverlay.Look, size: CGFloat, in context: CGContext) {
         UIGraphicsPushContext(context)
         defer { UIGraphicsPopContext() }
-        let style: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: size, weight: .semibold),
-                                                    .foregroundColor: look.dark ? UIColor.white : .black,
-                                                    .strokeColor: look.dark ? UIColor.black : .white, .strokeWidth: -3]
+        let font = UIFont.systemFont(ofSize: size, weight: .semibold)
         for i in squares {
+            let style: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: look.bands[i].map { look.inks[$0] } ?? .gray]
             let text = look.words[i] as NSString, extent = text.size(withAttributes: style)
             let middle = point(for: MKMapPoint(x: grid.boxes[i].midX, y: grid.boxes[i].midY))
             text.draw(at: CGPoint(x: middle.x - extent.width / 2, y: middle.y - extent.height / 2), withAttributes: style)

@@ -20,7 +20,7 @@ struct SyncScreen: View {
                     Text("While the app is open it syncs every minute, when you save, and when signal returns. After a failure it tries again on its own. It does not sync while closed.")
                 }
                 Section("Waiting to send: \(model.waiting.count)") {
-                    if model.waiting.isEmpty { Text("Everything you wrote is on the server or needs a decision.").foregroundStyle(.secondary) }
+                    if model.waiting.isEmpty { Text("Nothing is waiting.").foregroundStyle(.secondary) }
                     ForEach(model.waiting) { r in
                         Label { VStack(alignment: .leading) { Text(r.note).lineLimit(1); Text(r.state.words).font(.caption).foregroundStyle(.secondary) } } icon: { Image(systemName: r.state.icon) }
                     }
@@ -53,6 +53,7 @@ struct SyncScreen: View {
         if model.syncing { return ("Syncing", "arrow.triangle.2.circlepath") }
         if model.noAnswer { return ("Offline", "wifi.slash") }
         if model.syncError != nil { return ("Sync failed", "exclamationmark.icloud") }
+        if !model.undecided.isEmpty { return ("Synced, but \(model.undecided.count) \(model.undecided.count == 1 ? "report needs" : "reports need") you", "person.2.circle") }
         return model.lastSync == nil ? ("Not synced yet", "icloud") : ("Up to date", "checkmark.icloud")
     }
 }

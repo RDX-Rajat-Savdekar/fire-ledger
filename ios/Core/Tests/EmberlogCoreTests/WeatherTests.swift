@@ -37,7 +37,7 @@ struct WeatherTests {
     let weather: WeatherGrid
     init() throws { weather = WeatherGrid(try Wire.decode(RiskGrid.self, fixture("risk"))) }
 
-    @Test(arguments: [(19.9, 0), (20, 1), (79.9, 3), (80, 4), (100, 4)])
+    @Test(arguments: [(19.4, 0), (19.6, 1), (20, 1), (79.4, 3), (80, 4), (100, 4)])
     func aClassOwnsItsLowerLimit(value: Double, band: Int) { #expect(Scale.of("ffwi").band(value) == band) }
 
     @Test func dryAirIsTheSevereEnd() {

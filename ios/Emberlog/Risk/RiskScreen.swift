@@ -6,7 +6,7 @@ struct RiskScreen: View {
     @State private var scale = Scale.of("ffwi")
     @State private var hour = UserDefaults.standard.object(forKey: "hour") as? Int ?? Int(UserDefaults.standard.string(forKey: "hour") ?? "") ?? 36
     @State private var picked: Int?
-    @State private var legend = true
+    @State private var legend = !UIApplication.shared.preferredContentSizeCategory.isAccessibilityCategory  // with very large text it would cover the map
     @State private var view = MapView.county
     @State private var about = false
 

@@ -6,7 +6,7 @@ struct SpreadScreen: View {
     @State private var chosen: UUID?
     @State private var step = 5
     @State private var showMapped = true
-    @State private var legend = true
+    @State private var legend = !UIApplication.shared.preferredContentSizeCategory.isAccessibilityCategory  // with very large text it would cover the map
     @State private var about = false
     @State private var turn = 0
 

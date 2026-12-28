@@ -22,6 +22,8 @@ final class AppModel {
     private let store: Store
     private let engine: SyncEngine
     private var savedDuringSync = false
+    private var failures = 0
+    private var nextTry = Date.now            // set after every sync, whoever asked for it
     private var shownDocuments: [String: Date] = [:]
 
     /// `-serverURL` and `-storeName` can be given at launch, for tests and for a phone on another network.
@@ -49,12 +51,10 @@ final class AppModel {
     func run() async {
         await refresh()
         async let network: Void = syncWhenNetworkReturns()
-        var failures = 0
+        nextTry = .now
         while !Task.isCancelled {
-            await sync()
-            failures = syncError == nil ? 0 : failures + 1
-            let pause = failures == 0 ? 60 : min(60, 5 << min(failures - 1, 4))  // 5, 10, 20, 40, then 60 seconds
-            try? await Task.sleep(for: .seconds(pause))
+            if nextTry <= .now { await sync() }
+            try? await Task.sleep(for: .seconds(1))
         }
         await network
     }
@@ -82,6 +82,9 @@ final class AppModel {
             }
             await refresh()
         } while savedDuringSync && syncError == nil
+        failures = syncError == nil ? 0 : failures + 1
+        let pause = failures == 0 ? 60 : min(60, 5 << min(failures - 1, 4))  // 5, 10, 20, 40, then 60 seconds
+        nextTry = .now + Double(pause)
         syncing = false
     }
 

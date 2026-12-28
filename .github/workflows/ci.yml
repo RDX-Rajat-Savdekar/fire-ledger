@@ -23,3 +23,15 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker compose up -d --build --wait
       - run: curl --fail "http://127.0.0.1:8010/v1/changes?bbox=-119,33.6,-117.6,34.9"
+  app:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+        working-directory: ios/Core
+      - name: Screens, on the first iPhone simulator this machine has
+        run: |
+          name=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [^(]+' | sed 's/ *$//')
+          set -o pipefail
+          xcodebuild -project ios/Emberlog.xcodeproj -scheme Emberlog -destination "platform=iOS Simulator,name=$name" -parallel-testing-enabled NO test

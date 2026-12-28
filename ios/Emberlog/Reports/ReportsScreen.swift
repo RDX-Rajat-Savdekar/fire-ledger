@@ -61,7 +61,7 @@ struct ReportsScreen: View {
             NavigationLink(value: r.id) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(r.note).lineLimit(2).strikethrough(r.state == .waiting(.delete))
-                    Label(r.state.words, systemImage: r.state.icon).font(.caption.weight(.semibold)).foregroundStyle(r.state.color)
+                    HStack(spacing: 5) { Image(systemName: r.state.icon); Text(r.state.words) }.font(.caption.weight(.semibold)).foregroundStyle(r.state.color)
                     Text("\(r.status == .open ? "Open" : "Closed") · \(Say.phoneTime(r.time))").font(.caption).foregroundStyle(.secondary)
                 }
                 .accessibilityElement(children: .combine)
@@ -93,7 +93,7 @@ struct ReportScreen: View {
     private func reading(_ r: FieldReport) -> some View {
         List {
             Section { FireMap(pins: [MapPin(id: "report", title: "Report", place: r.place, kind: .report(r.state))], view: MapView(around: [r.place]) ?? .county,
-                              insets: .init(top: 8, left: 8, bottom: 8, right: 8)).frame(height: 200).listRowInsets(EdgeInsets())
+                              insets: .init(top: 8, left: 8, bottom: 8, right: 8)).frame(height: 150).listRowInsets(EdgeInsets())
                 .accessibilityElement().accessibilityLabel("Map with the place of this report") }
             Section { Text(r.note) }
             Section {

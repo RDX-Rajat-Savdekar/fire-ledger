@@ -118,7 +118,8 @@ struct FireMap: UIViewRepresentable {
             gridKey = key
             let scale = parent.scale, bands = weather.bands(scale, hour: parent.hour)
             let words = weather.squares.indices.map { i in weather.value(scale, square: i, hour: parent.hour).map { "\(Int($0.rounded()))" } ?? "no data" }
-            let look = GridOverlay.Look(bands: bands, colors: (0..<5).map { Ramp.ui(scale.severity($0), dark: dark).cgColor }, words: words, dark: dark)
+            let look = GridOverlay.Look(bands: bands, colors: (0..<5).map { Ramp.ui(scale.severity($0), dark: dark).cgColor },
+                                        inks: (0..<5).map { (scale.severity($0) >= 3) == dark ? .black : .white }, words: words, dark: dark)
             if let grid, gridSource == weather.grid.cellIds {
                 grid.look.withLock { $0 = look }
                 map.renderer(for: grid)?.setNeedsDisplay()
@@ -212,7 +213,7 @@ struct FireMap: UIViewRepresentable {
             let usual = frames.sorted()[150], late = frames.filter { $0 > 1.5 * usual }.count
             let tiles = MapProbe.takeTiles(), slowest = tiles.map(\.seconds).max() ?? 0
             let mean = tiles.isEmpty ? 0 : tiles.map(\.seconds).reduce(0, +) / Double(tiles.count)
-            print(String(format: "MAP frames=300 usual=%.1fms late=%d longest=%.1fms tiles=%d tile_mean=%.1fms tile_max=%.1fms hour=%d", usual * 1000, late,
+            NSLog("%@", String(format: "MAP frames=300 usual=%.1fms late=%d longest=%.1fms tiles=%d tile_mean=%.1fms tile_max=%.1fms hour=%d", usual * 1000, late,
                          frames.max()! * 1000, tiles.count, mean * 1000, slowest * 1000, parent.hour))
             frames = []
         }

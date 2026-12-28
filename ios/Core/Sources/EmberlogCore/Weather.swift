@@ -27,8 +27,9 @@ public struct Scale: Sendable, Hashable {
 
     public func shown(_ raw: Double) -> Double { raw * factor + offset }
 
-    /// 0 to 4, from low values to high values. Takes a value in the unit on screen.
-    public func band(_ value: Double) -> Int { limits.firstIndex { value < $0 } ?? limits.count }
+    /// 0 to 4, from low values to high values. Takes a value in the unit on screen, and rounds it as the screen does:
+    /// otherwise 39.6 would be written as "40" next to a class that ends at 40.
+    public func band(_ value: Double) -> Int { limits.firstIndex { value.rounded() < $0 } ?? limits.count }
 
     /// 0 to 4, where 4 is always the more fire-prone end, whichever way the numbers run.
     public func severity(_ band: Int) -> Int { lowIsWorse ? limits.count - band : band }
@@ -83,7 +84,7 @@ public struct WeatherGrid: Sendable {
                 middleIndex: middle,
                 strongestGust: layer("gust_ms")?[hour].compactMap { $0 }.max().map(Scale.of("gust_ms").shown),
                 lowestHumidity: layer("rh")?[hour].compactMap { $0 }.min(),
-                shareHigh: total == 0 ? nil : Double(index.filter { $0.0 >= 60 }.reduce(0) { $0 + $1.1 }) / Double(total),
+                shareHigh: total == 0 ? nil : Double(index.filter { $0.0.rounded() >= 60 }.reduce(0) { $0 + $1.1 }) / Double(total),
                 missing: grid.cellIds.count - total)
         }
     }
