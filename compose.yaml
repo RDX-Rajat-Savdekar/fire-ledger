@@ -1,0 +1,15 @@
+services:
+  db:
+    build: db
+    environment:
+      POSTGRES_DB: fireledger
+      POSTGRES_USER: fireledger
+      POSTGRES_PASSWORD: local-only
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "fireledger"]
+      interval: 2s
+      retries: 30
+volumes:
+  pg:
