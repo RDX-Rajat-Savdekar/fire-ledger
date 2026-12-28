@@ -1,8 +1,8 @@
 # Emberlog, the phone app
 
-One iPhone app over the fire-ledger server: fire weather, simulated spread, merged fire records, a
-scorecard of past forecasts, and field reports that work without signal.
-**Not an official source. For evacuation or safety, follow local officials.** Weather and spread show January 7 to 9, 2025; they are not live.
+One iPhone app over the fire-ledger server: live warnings and fires, saved places, a replay of the January 2025 storm, merged
+fire records and how they grew, a scorecard of past forecasts, and field reports that work without signal.
+**Not an official source. For evacuation or safety, follow local officials.** Only the Now tab is live. Replay shows January 7 to 9, 2025.
 
 | Risk | A square | Spread | Dark |
 |---|---|---|---|
@@ -43,7 +43,8 @@ for the network. An `actor` is an object whose functions run one at a time, so t
 |---|---|
 | `Core/` | Storage, sync, weather arithmetic. No screens, so its tests run in under a second |
 | `Emberlog/Map` | The map, the layer of 10,995 squares, the time bar |
-| `Emberlog/Risk`, `Spread`, `Fires`, `Checks`, `Reports` | One folder per tab |
+| `Emberlog/Now`, `Fires`, `Checks`, `Reports` | One folder per tab |
+| `Emberlog/Risk`, `Spread` | The two maps under Replay |
 | `Emberlog/Sync` | Sync status, opened from Reports |
 | `EmberlogUITests/` | Main flows against a small web server inside the test |
 
@@ -70,7 +71,7 @@ cd Core && swift test        # storage, sync, weather
 
 ## Limits
 
-- Tried only in the simulator, never on a real iPhone. No background sync, photos or push messages.
+- Tried only in the simulator, never on a real iPhone. No photos. Messages are made by the phone itself, not pushed; iOS decides when a closed app may check, and that was not seen running.
 - What each agency said about a fire is kept only after that fire was opened once with signal.
 - Map pictures come from Apple and need signal the first time; squares and outlines do not.
 - English only. iPhone only.
