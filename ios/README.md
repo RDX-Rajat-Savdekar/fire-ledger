@@ -1,6 +1,7 @@
 # Emberlog, the phone app
 
-One iPhone app over the fire-ledger server: fire weather, simulated spread, merged fire records and field reports that work without signal.
+One iPhone app over the fire-ledger server: fire weather, simulated spread, merged fire records, a
+scorecard of past forecasts, and field reports that work without signal.
 **Not an official source. For evacuation or safety, follow local officials.** Weather and spread show January 7 to 9, 2025; they are not live.
 
 | Risk | A square | Spread | Dark |
@@ -11,10 +12,14 @@ One iPhone app over the fire-ledger server: fire weather, simulated spread, merg
 |---|---|---|---|
 | ![Every agency's value](docs/fire.png) | ![Reports waiting](docs/offline.png) | ![Both texts](docs/conflict.png) | ![Sync status](docs/sync.png) |
 
+| Checks, dark | A test day against the fire |
+|---|---|
+| ![Scores of the index and the trained models](docs/checks-dark.png) | ![Model chances with the burning squares outlined](docs/testday.png) |
+
 ## Run it
 
 1. Start the server in the main folder: `docker compose up -d --build --wait`, and load the data as its README says.
-2. Copy the weather and spread in. In the firerisk-la folder: `uv run uvicorn --factory firerisk.api:create_app`. Then here:
+2. Copy the weather, spread and scorecard in. In the firerisk-la folder: `uv run uvicorn --factory firerisk.api:create_app`. Then here:
    `uv run python -m fireledger.risk`. firerisk-la can be stopped afterwards.
 3. Open `ios/Emberlog.xcodeproj` in Xcode, choose an iPhone simulator, press Run. No account is needed for the simulator.
 
@@ -38,7 +43,8 @@ for the network. An `actor` is an object whose functions run one at a time, so t
 |---|---|
 | `Core/` | Storage, sync, weather arithmetic. No screens, so its tests run in under a second |
 | `Emberlog/Map` | The map, the layer of 10,995 squares, the time bar |
-| `Emberlog/Risk`, `Spread`, `Fires`, `Reports`, `Sync` | One folder per tab |
+| `Emberlog/Risk`, `Spread`, `Fires`, `Checks`, `Reports` | One folder per tab |
+| `Emberlog/Sync` | Sync status, opened from Reports |
 | `EmberlogUITests/` | Main flows against a small web server inside the test |
 
 ## A report's life

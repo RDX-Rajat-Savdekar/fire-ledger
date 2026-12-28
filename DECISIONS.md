@@ -162,3 +162,16 @@ without a simulator; the 5 screen tests take about three minutes. Change if: nev
 
 ## The name Emberlog (status: proposed)
 Choice: an original name, icon and colours. No trademark or App Store search was done. Change if: such a search finds a clash.
+
+## The app shows its own bad scores (status: proposed)
+Choice: a Checks tab with past results, including that the simple Fosberg index beat the trained models on big fire days.
+The headline is worked out from the numbers, so it changes if they do. Alternatives: show only the model's risk map.
+Reason: a user should know how far to trust a map. Change if: users mistake old scores for a live forecast.
+
+## Checks travel as one document, already sorted into classes (status: proposed)
+Choice: `GET /v1/checks` sends classes per square, not raw chances, and the phone draws them only if its squares are the same ones.
+Alternatives: the phone computes classes. Reason: one place decides the limits. Change if: the app must show exact chances.
+
+## Five tabs, with Sync inside Reports (status: proposed)
+Choice: Sync opens from a button in Reports, and the Reports badge counts reports that wait or need a decision.
+Alternatives: six tabs, which iPhone folds into "More". Change if: people cannot find Sync.

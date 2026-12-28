@@ -3,11 +3,13 @@
     uv run python -m fireledger.risk http://127.0.0.1:8000
 
 firerisk-la is needed while this runs and never when a phone asks. The answers are kept unchanged in data/raw/firerisk,
-then two documents are built from them: the weather grid and the fire spread runs. Running it again replaces both at once.
+then three documents are built from them: the weather grid, the fire spread runs and the checks of past forecasts. Running it again replaces both at once.
 """
 import hashlib
 import json
 import sys
+from bisect import bisect_right
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -20,6 +22,9 @@ from fireledger import db, fetch, wire
 
 VARIABLES = ("ffwi", "gust_ms", "wind_ms", "rh", "temp_c")
 MAX_HOURS = 12  # the simulator's own limit
+TEST_DAYS = ("2025-01-07", "2025-01-08", "2025-01-22", "2025-08-14")  # the four days with the most newly burning squares
+CHANCE_LIMITS = (0.001, 0.005, 0.02, 0.05)
+TOWN = {"wildland": 0, "wui_interface": 1, "urban_core": 2, "non_burnable": 3}
 
 # Fires with a start time and a reported starting point; the point comes from CAL FIRE, the only source that has one.
 FIRES = """
@@ -31,7 +36,7 @@ WHERE NOT f.deleted AND f.county LIKE '%%Los Angeles%%' AND GeometryType(s.geom)
 
 
 def download(server: str, conn: psycopg.Connection) -> list[bytes]:
-    """Three pages: the squares, the hourly weather, the spread runs."""
+    """Four pages: the squares, the hourly weather, the spread runs, the checks of past forecasts."""
     http = requests.Session()
 
     def get(path: str) -> dict:
@@ -58,7 +63,41 @@ def download(server: str, conn: psycopg.Connection) -> list[bytes]:
         if r.status_code != 422:  # 422 is an answer: this fire cannot be simulated, and why
             r.raise_for_status()
         spread.append({"fire_id": str(fire_id), "name": name, "ask": ask, "status": r.status_code, "answer": r.json()})
-    return [json.dumps(page).encode() for page in (squares, hourly, spread)]
+    return [json.dumps(page).encode() for page in (squares, hourly, spread, download_checks(get))]
+
+
+def download_checks(get: Callable[[str], dict]) -> dict:
+    checks = {name: get(f"/scorecard/{name}") for name in ("ranking", "spread", "wind-bias", "snpp-drill")}
+    checks["town"] = get("/wui/cells?variable=wui_class")["values"]
+    checks["days"] = get("/predictions/models")["n_dates"]
+    checks["tests"] = [get(f"/predictions/map?date={day}&target=y_new_ignition&model=ensemble") for day in TEST_DAYS]
+    return checks
+
+
+def build_checks(checks: dict, cell_ids: list[int]) -> wire.Checks:
+    """The numbers in ``checks``, in the order and size a phone needs."""
+    rank, spread, sats = checks["ranking"]["targets"]["y_new_ignition"], checks["spread"], checks["snpp-drill"]["full_year_2025"]
+    first, place = next(iter(rank["scores"].values())), {cell: i for i, cell in enumerate(cell_ids)}
+
+    def band(chance: float | None) -> int | None:
+        return None if chance is None else bisect_right(CHANCE_LIMITS, chance)
+
+    return wire.Checks(
+        source="firerisk-la: 2025 satellite detections, HRRR forecasts made the day before, 11 weather stations",
+        days=checks["days"], burning=rank["positives"], two_day_share=rank["top_2_days_share"],
+        big_day_squares=checks["ranking"]["big_day_squares"], small_days=first["n_small_days"], big_days=first["n_big_days"],
+        rankings=[{"label": v["label"], "trained": k.startswith("p_"), "top_share": v["top_5pct_all_days"],
+                   "small_days": v["within_day_auc_small_days"], "big_days": v["within_day_auc_big_days"]} for k, v in rank["scores"].items()],
+        spread=[{"name": w["window"].replace("-", " ").capitalize(), "hours": w["hours"], "model_overlap": w["model_iou"], "ring_overlap": w["ring_iou"],
+                 "seen_ha": w["seen_ha"], "model_ha": w["model_ha"],
+                 "town_share": None if w["urban_gap"]["urban_91_pct"] is None else w["urban_gap"]["urban_91_pct"] / 100} for w in spread["windows"]],
+        reliability=[{"said": b["mean_pred"], "burned": b["obs_rate"]} for b in spread["reliability"]["aoi_5km"] if b["n"]],
+        wind=[{"label": r["regime"].split(" (")[0].capitalize(), "hours": r["n_obs"], "measured_ms": r["obs_mean_ms"], "forecast_ms": r["hrrr_mean_ms"]}
+              for r in checks["wind-bias"]["by_wind_speed"]],
+        detections=sats["total_detections"], detections_without_snpp=sats["no_snpp_detections"], cell_ids=cell_ids,
+        town_edge=[TOWN.get(checks["town"].get(str(c))) for c in cell_ids],
+        test_days=[{"day": t["date"], "classes": [band(t["values"].get(str(c))) for c in cell_ids],
+                    "burned": sorted(place[c] for c in t["observed_cells"] if c in place)} for t in checks["tests"]])
 
 
 def build_grid(squares: dict, hourly: dict) -> wire.RiskGrid:
@@ -113,8 +152,9 @@ def main(server: str = "http://127.0.0.1:8000", root: Path = fetch.RAW) -> None:
         db.create_schema(conn)
         pages = download(server.rstrip("/"), conn)
         folder = fetch.save("firerisk", pages, {"url": server}, root)
-        squares, hourly, spread = map(json.loads, pages)
+        squares, hourly, spread, checks = map(json.loads, pages)
         documents = {"risk": build_grid(squares, hourly), "spread": build_spread(spread)}
+        documents["checks"] = build_checks(checks, documents["risk"].cell_ids)
         for name, changed in publish(conn, documents).items():
             print(f"{name}: {'stored' if changed else 'unchanged'}")
     grid, runs = documents["risk"], documents["spread"]

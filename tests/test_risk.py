@@ -36,6 +36,17 @@ def spread(status=200):
             "answer": answer if status == 200 else {"detail": "Cannot run: that spot is urban"}}
 
 
+def checks():
+    score = {"label": "Index", "top_5pct_all_days": 0.5, "within_day_auc_small_days": 0.4, "within_day_auc_big_days": 0.7, "n_small_days": 47, "n_big_days": 6}
+    return {"ranking": {"big_day_squares": 10, "targets": {"y_new_ignition": {"positives": 3, "top_2_days_share": 0.6, "scores": {"ffwi_max": score, "p_ensemble": score}}}},
+            "spread": {"windows": [{"window": "ridge-1", "hours": 12, "model_iou": 0.2, "ring_iou": 0.1, "seen_ha": 9.0, "model_ha": 3.0, "urban_gap": {"urban_91_pct": 25.0}}],
+                       "reliability": {"aoi_5km": [{"n": 5, "mean_pred": 0.9, "obs_rate": 0.1}, {"n": 0, "mean_pred": None, "obs_rate": None}]}},
+            "wind-bias": {"by_wind_speed": [{"regime": "strong (>=8 m/s)", "n_obs": 4, "obs_mean_ms": 10.0, "hrrr_mean_ms": 7.0}]},
+            "snpp-drill": {"full_year_2025": {"total_detections": 10, "no_snpp_detections": 7}},
+            "town": {"1": "wui_interface"}, "days": 75,
+            "tests": [{"date": "2025-01-08", "values": {"1": 0.05, "2": 0.0009}, "observed_cells": [2, 99]}]}
+
+
 @pytest.fixture
 def api(conn, database):
     with TestClient(create_app(database)) as client:
@@ -64,8 +75,16 @@ def test_a_fire_that_cannot_be_simulated_is_listed_with_the_reason():
     assert runs.not_simulated[0].reason == "that spot is urban"
 
 
+def test_checks_follow_the_order_of_the_squares_and_keep_missing_missing():
+    got = risk.build_checks(checks(), [2, 1])
+    assert got.town_edge == [None, 1]
+    assert (got.test_days[0].classes, got.test_days[0].burned) == ([0, 4], [0])  # square 99 is outside the county
+    assert [r.trained for r in got.rankings] == [False, True]
+    assert (got.spread[0].town_share, len(got.reliability)) == (0.25, 1)
+
+
 def test_nothing_imported_is_a_clear_404(api):
-    assert api.get("/v1/risk").status_code == api.get("/v1/spread").status_code == 404
+    assert api.get("/v1/risk").status_code == api.get("/v1/spread").status_code == api.get("/v1/checks").status_code == 404
 
 
 def test_a_phone_downloads_a_document_once(api, conn):
@@ -85,7 +104,7 @@ def test_a_phone_downloads_a_document_once(api, conn):
 
 def test_the_schema_describes_both_documents(api):
     paths = api.get("/openapi.json").json()["paths"]
-    for path in ("/v1/risk", "/v1/spread"):
+    for path in ("/v1/risk", "/v1/spread", "/v1/checks"):
         assert "$ref" in paths[path]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
 
 
@@ -103,6 +122,12 @@ def test_import_reads_a_server_and_asks_only_for_fires_with_a_start(conn, save, 
 
     def get(self, url, timeout):
         path = url.removeprefix("http://fr")
+        if path.startswith("/scorecard/"):
+            return Answer(checks()[path.split("/")[2]])
+        if path.startswith("/wui/"):
+            return Answer({"values": checks()["town"]})
+        if path.startswith("/predictions/"):
+            return Answer({"n_dates": 75} if path.endswith("models") else checks()["tests"][0])
         if path.startswith("/hourly?"):
             return Answer(weather()[path.split("=")[1]])
         if path.startswith("/hourly/cells/"):
@@ -116,7 +141,8 @@ def test_import_reads_a_server_and_asks_only_for_fires_with_a_start(conn, save, 
     monkeypatch.setattr("requests.Session.get", get)
     monkeypatch.setattr("requests.Session.post", post)
     import json
-    _, hourly, runs = map(json.loads, risk.download("http://fr", conn))
+    _, hourly, runs, proof = map(json.loads, risk.download("http://fr", conn))
     assert hourly["wind_from_deg"] == [[1.0, 2.0], [None, None]]  # hour first, then point
     assert [r["name"] for r in runs] == ["Ridge Fire"]
+    assert risk.build_checks(proof, [1, 2]).days == 75
     assert (asked[0]["lon"], asked[0]["lat"], asked[0]["hours"]) == (-118.5, 34.1, 1)

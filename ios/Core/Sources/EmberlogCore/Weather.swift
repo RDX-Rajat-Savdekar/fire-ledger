@@ -118,6 +118,13 @@ public struct WeatherGrid: Sendable {
         }
     }
 
+    /// The outer edges of a group of squares. Lines between two squares of the group are left out, so the inside stays visible.
+    public func edge(around group: [Int]) -> [[Coordinate]] {
+        var found: [Set<Int>: Int] = [:]
+        for s in group { for i in 0..<4 { found[[grid.cellCorners[4 * s + i], grid.cellCorners[4 * s + (i + 1) % 4]], default: 0] += 1 } }
+        return found.filter { $0.value == 1 }.map { pair, _ in pair.sorted().map { Coordinate(lon: grid.corners[2 * $0], lat: grid.corners[2 * $0 + 1]) } }
+    }
+
     public func rose(square: Int) -> WindRose {
         let from = places["wind_from_deg"].map { grid.layers[$0].values.map { $0[grid.cellPoints[square]] } } ?? []
         return WindRose(from: from, speed: series(.of("wind_ms"), square: square))

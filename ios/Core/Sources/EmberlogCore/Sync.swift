@@ -28,7 +28,7 @@ public enum SyncError: Error, LocalizedError, Equatable {
     }
 }
 
-/// Talks to the one server. Order of a sync: send what is waiting, fetch what changed, refresh the two documents.
+/// Talks to the one server. Order of a sync: send what is waiting, fetch what changed, refresh the three documents.
 public actor SyncEngine {
     public static let losAngelesCounty = "-119,32.7,-117.6,34.9"  // west, south, east, north; includes Catalina
 
@@ -84,7 +84,7 @@ public actor SyncEngine {
     }
 
     private func documents() async throws {
-        for name in ["risk", "spread"] {
+        for name in ["risk", "spread", "checks"] {
             do { try await refresh(name) } catch SyncError.refused(404) {}  // not imported yet; the screen says so
         }
     }
@@ -96,7 +96,11 @@ public actor SyncEngine {
         let (body, code, etag) = try await exchange(request)
         if code == 304 { return }
         guard code == 200 else { throw SyncError.refused(code) }
-        _ = name == "risk" ? try read(RiskGrid.self, body).times.count : try read(SpreadRuns.self, body).runs.count  // never keep a broken one
+        switch name {  // never keep a broken one
+        case "risk": _ = try read(RiskGrid.self, body)
+        case "spread": _ = try read(SpreadRuns.self, body)
+        default: _ = try read(Checks.self, body)
+        }
         try await store.save(name, etag: etag, body: body)
     }
 

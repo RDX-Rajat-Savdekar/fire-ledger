@@ -10,6 +10,7 @@ final class AppModel {
     private(set) var reports: [FieldReport] = []
     private(set) var weather: WeatherGrid?
     private(set) var spread: SpreadRuns?
+    private(set) var checks: Checks?
     private(set) var loaded = false          // the phone's own storage has been read at least once
     private(set) var syncing = false
     private(set) var lastSync: Date?
@@ -92,6 +93,7 @@ final class AppModel {
         do {
             (fires, reports) = (try await store.fires(), try await store.reports())
             (lastSync, deviceId) = (try await store.lastSync(), try await store.deviceId())
+            if let new = try await changed("checks", Checks.self) { checks = new }  // small, so it does not wait for the weather
             if let new = try await changed("risk", RiskGrid.self) { weather = await Self.prepare(new) }
             if let new = try await changed("spread", SpreadRuns.self) { spread = new }
             storageError = nil

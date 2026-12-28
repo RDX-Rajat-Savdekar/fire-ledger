@@ -43,7 +43,7 @@ final class FlowTests: XCTestCase {
         see("Offline")
         XCTAssertFalse(server.notes().contains("Smoke behind the ridge"))
         server.go(down: false)
-        app.tabBars.buttons["Sync"].tap()
+        app.navigationBars.buttons["Sync"].tap()
         app.buttons.matching(NSPredicate(format: "label IN {'Try again', 'Sync now'}")).firstMatch.tap()
         see("Up to date")
         XCTAssertTrue(server.notes().contains("Smoke behind the ridge"))
@@ -92,6 +92,20 @@ final class FlowTests: XCTestCase {
         see("102 acres, Used")
         see("100 acres, CAL FIRE incident list")
         see("Report time not given")
+    }
+
+    @MainActor func testChecksSayWhichForecastDidBetterAndDrawBothMaps() {
+        open("checks")
+        see("The simple index did better on big fire days")
+        app.buttons["Test day map"].tap()
+        see("2 squares newly burning")
+        app.buttons["January 8, 2025"].tap()
+        app.buttons["January 22, 2025"].tap()
+        see("1 square newly burning")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.buttons["Town edge map"].tap()
+        see("Town meets wild land")
+        see("No data")  // one made-up square has none
     }
 
     @MainActor func testSpreadExplainsItsLimits() {

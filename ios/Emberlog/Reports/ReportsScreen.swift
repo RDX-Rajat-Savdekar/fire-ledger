@@ -48,7 +48,12 @@ struct ReportsScreen: View {
                 }
             }
             .navigationTitle("Field reports")
-            .toolbar { ToolbarItem(placement: .primaryAction) { Button("New report", systemImage: "plus") { writing = true } } }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink { SyncScreen() } label: { Label("Sync", systemImage: model.noAnswer ? "wifi.slash" : "arrow.triangle.2.circlepath") }
+                }
+                ToolbarItem(placement: .primaryAction) { Button("New report", systemImage: "plus") { writing = true } }
+            }
             .safeAreaInset(edge: .top) { OfflineNote() }
             .refreshable { await model.sync() }
             .navigationDestination(for: UUID.self) { ReportScreen(id: $0) }

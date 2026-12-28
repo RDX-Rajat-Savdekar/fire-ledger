@@ -93,4 +93,8 @@ def create_app(url: str = db.URL) -> FastAPI:
     def get_spread(conn: Conn, known: Known = None):
         return document("spread", conn, known)
 
+    @app.get("/v1/checks", operation_id="getChecks", response_model=wire.Checks, responses=documents)
+    def get_checks(conn: Conn, known: Known = None):
+        return document("checks", conn, known)
+
     return app

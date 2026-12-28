@@ -69,10 +69,45 @@ struct WeatherTests {
         #expect(weather.square(at: Coordinate(lon: -117, lat: 34)) == nil)
     }
 
+    @Test func aGroupOfSquaresKeepsOnlyItsOuterEdge() {
+        #expect(weather.edge(around: [14]).count == 4)
+        let next = (0..<144).first { $0 != 14 && weather.edge(around: [14, $0]).count == 6 }
+        #expect(next != nil)  // a true neighbour loses the shared line
+        #expect(weather.edge(around: []).isEmpty)
+    }
+
     @Test func roseCountsHoursFromEachDirection() {
         let rose = WindRose(from: [350, 10, 90, nil, 180], speed: [5, 25, 45, 10, nil])
         #expect(rose.hours[0] == [1, 0, 1, 0])  // 350 and 10 degrees are both north
         #expect(rose.hours[2] == [0, 0, 0, 1])
         #expect((rose.total, rose.missing, rose.main) == (3, 2, 0))
+    }
+}
+
+struct ChecksTests {
+    let checks: Checks
+    init() throws { checks = try Wire.decode(Checks.self, fixture("checks")) }
+
+    @Test func missingStaysMissing() {
+        #expect(checks.townEdge[0] == nil && checks.spread[1].townShare == nil)
+        #expect(Checks.count(checks.townEdge, nil) == 1)
+        #expect((0..<4).map { Checks.count(checks.townEdge, $0) }.reduce(1, +) == checks.cellIds.count)
+    }
+
+    @Test func theVerdictFollowsTheNumbers() {
+        #expect(checks.trainedWinsBigDays == false)
+        var other = checks
+        other.rankings[2].bigDays = 0.9
+        #expect(other.trainedWinsBigDays == true)
+        other.rankings.removeAll { $0.trained }
+        #expect(other.trainedWinsBigDays == nil)
+    }
+
+    @Test func classesAreOnlyDrawnOnTheirOwnSquares() throws {
+        let grid = try Wire.decode(RiskGrid.self, fixture("risk"))
+        #expect(checks.fits(WeatherGrid(grid)))
+        var moved = grid
+        moved.cellIds.swapAt(0, 1)
+        #expect(!checks.fits(WeatherGrid(moved)))
     }
 }

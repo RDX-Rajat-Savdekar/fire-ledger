@@ -49,7 +49,7 @@ final class PretendServer: Transport {
                            changedAt: Date(timeIntervalSince1970: 0), geometry: .point(r.place)) }
                 if cursor != nil { page.removed = s.reports.filter { $0.value.deleted }.map { Removed(kind: .report, id: $0.key) } }
                 return (200, try Wire.encode(page), nil)
-            case "/v1/risk", "/v1/spread":
+            case "/v1/risk", "/v1/spread", "/v1/checks":
                 let known = request.value(forHTTPHeaderField: "If-None-Match")
                 s.sawEtag.append(known)
                 return known == "\"v1\"" ? (304, Data(), known) : (200, try fixture(request.url!.lastPathComponent), "\"v1\"")
@@ -268,7 +268,7 @@ struct SyncTests {
     @Test func documentsAreDownloadedOnce() async throws {
         try await engine.sync()
         try await engine.sync()
-        #expect(server.state.withLock { $0.sawEtag } == [nil, nil, "\"v1\"", "\"v1\""])
+        #expect(server.state.withLock { $0.sawEtag } == [nil, nil, nil, "\"v1\"", "\"v1\"", "\"v1\""])
         #expect(try await store.document("risk", as: RiskGrid.self)?.cellIds.count == 144)
     }
 }

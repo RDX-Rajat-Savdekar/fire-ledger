@@ -9,7 +9,7 @@ struct EmberlogApp: App {
     }
 }
 
-enum Tab: String { case risk, spread, fires, reports, sync }
+enum Tab: String { case risk, spread, fires, checks, reports }
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
@@ -22,10 +22,9 @@ struct RootView: View {
             SwiftUI.Tab("Risk", systemImage: "square.grid.3x3.fill", value: Tab.risk) { RiskScreen() }
             SwiftUI.Tab("Spread", systemImage: "arrow.up.left.and.arrow.down.right", value: Tab.spread) { SpreadScreen() }
             SwiftUI.Tab("Fires", systemImage: "flame", value: Tab.fires) { FiresScreen() }
+            SwiftUI.Tab("Checks", systemImage: "checkmark.seal", value: Tab.checks) { ChecksScreen() }
             SwiftUI.Tab("Reports", systemImage: "square.and.pencil", value: Tab.reports) { ReportsScreen() }
-                .badge(model.undecided.count)
-            SwiftUI.Tab("Sync", systemImage: "arrow.triangle.2.circlepath", value: Tab.sync) { SyncScreen() }
-                .badge(model.waiting.count)
+                .badge(model.undecided.count + model.waiting.count)
         }
         .task(id: phase) { if phase == .active { await model.run() } }  // stops by itself when the app leaves the screen
         .sheet(isPresented: .constant(!sawNotice)) {
@@ -42,7 +41,7 @@ private struct Notice: View {
                 Text("Before you start").font(.largeTitle.bold())
                 Label { Text(Say.notOfficial) } icon: { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange) }
                     .font(.headline)
-                Label("The weather and spread maps show January 7 to 9, 2025. They are not live.", systemImage: "calendar")
+                Label("The weather and spread maps show January 7 to 9, 2025. The Checks tab scores old forecasts. Nothing is live.", systemImage: "calendar")
                 Label("Reports have no sign-in. Anyone using the same server can read and change them.", systemImage: "person.2")
             }
             .padding(24)

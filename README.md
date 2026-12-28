@@ -66,7 +66,7 @@ The sources do disagree. The chosen value is bold; the API returns all of them w
 | Test | Merged correctly | True pairs merged automatically | Merged or sent to review |
 |---|---|---|---|
 | WFIGS and FRAP, official ids hidden from the rule, then used as truth (614 pairs) | 188 of 192 | 188 of 192 | 191 of 192 |
-| CAL FIRE pairs, labelled by hand (112 pairs, chosen to be hard) | 45 of 45 | 45 of 72 | 70 of 72 |
+| CAL FIRE pairs, labels drafted by an AI, not yet confirmed by a person (112 pairs, chosen to be hard) | 45 of 45 | 45 of 72 | 70 of 72 |
 
 - In the first test, the 4 "wrong" merges have the same name, place and day. They look like fires entered twice under two ids.
 - 45 of 45 still allows a true rate as low as 92% (95% interval). Weighted back to all 1,870 CAL FIRE pairs, about 90% of

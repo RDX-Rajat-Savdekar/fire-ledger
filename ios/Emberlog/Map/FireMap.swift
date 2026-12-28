@@ -8,6 +8,7 @@ nonisolated struct MapShape: Equatable {
         case reached(Double)       // simulated, nearly all runs agree; 0 is the first hour, 1 the last
         case half                  // simulated, at least half of the runs agree
         case mapped                // the real outline
+        case seen                  // squares where satellites saw new fire
         case picked                // the tapped square
     }
     var id: String
@@ -21,6 +22,20 @@ nonisolated struct MapPin: Equatable {
     var title: String
     var place: Coordinate
     var kind: Kind
+}
+
+/// Classes to paint on the squares in place of weather. `id` must change whenever anything else in it does.
+nonisolated struct Paint {
+    var id: String
+    var bands: [Int?]
+    var day: [UInt32], night: [UInt32]
+    var names: [String]   // written inside a square when zoomed in
+
+    /// Black or white, whichever can be read on that colour.
+    static func ink(on hex: UInt32) -> UIColor {
+        let light = 0.299 * Double(hex >> 16 & 255) + 0.587 * Double(hex >> 8 & 255) + 0.114 * Double(hex & 255)
+        return light > 140 ? .black : .white
+    }
 }
 
 /// Where to look. The map moves when `turn` changes, not on every redraw, so it never fights the person's fingers.
@@ -45,6 +60,7 @@ nonisolated struct MapView: Equatable {
 /// One MapKit map for all map screens. SwiftUI's own `Map` cannot take a layer that paints itself.
 struct FireMap: UIViewRepresentable {
     var weather: WeatherGrid?
+    var paint: Paint?
     var scale = Scale.of("ffwi")
     var hour = 0
     var shapes: [MapShape] = []
@@ -113,13 +129,10 @@ struct FireMap: UIViewRepresentable {
                 if let grid { map.removeOverlay(grid); self.grid = nil }
                 return
             }
-            let key = "\(parent.scale.layer) \(parent.hour) \(weather.grid.times.first ?? .distantPast)"
+            let key = parent.paint?.id ?? "\(parent.scale.layer) \(parent.hour) \(weather.grid.times.first ?? .distantPast)"
             if grid != nil, key == gridKey { return }
             gridKey = key
-            let scale = parent.scale, bands = weather.bands(scale, hour: parent.hour)
-            let words = weather.squares.indices.map { i in weather.value(scale, square: i, hour: parent.hour).map { "\(Int($0.rounded()))" } ?? "no data" }
-            let look = GridOverlay.Look(bands: bands, colors: (0..<5).map { Ramp.ui(scale.severity($0), dark: dark).cgColor },
-                                        inks: (0..<5).map { (scale.severity($0) >= 3) == dark ? .black : .white }, words: words, dark: dark)
+            let look = parent.paint.map(painted) ?? forecast(weather)
             if let grid, gridSource == weather.grid.cellIds {
                 grid.look.withLock { $0 = look }
                 map.renderer(for: grid)?.setNeedsDisplay()
@@ -129,6 +142,19 @@ struct FireMap: UIViewRepresentable {
                 (grid, gridSource) = (made, weather.grid.cellIds)
                 map.insertOverlay(made, at: 0, level: .aboveRoads)  // below place names
             }
+        }
+
+        private func forecast(_ weather: WeatherGrid) -> GridOverlay.Look {
+            let scale = parent.scale, bands = weather.bands(scale, hour: parent.hour)
+            let words = weather.squares.indices.map { i in weather.value(scale, square: i, hour: parent.hour).map { "\(Int($0.rounded()))" } ?? "no data" }
+            return GridOverlay.Look(bands: bands, colors: (0..<5).map { Ramp.ui(scale.severity($0), dark: dark).cgColor },
+                                        inks: (0..<5).map { (scale.severity($0) >= 3) == dark ? .black : .white }, words: words, dark: dark)
+        }
+
+        private func painted(_ paint: Paint) -> GridOverlay.Look {
+            let hexes = dark ? paint.night : paint.day
+            return GridOverlay.Look(bands: paint.bands, colors: hexes.map { UIColor(hex: $0).cgColor }, inks: hexes.map(Paint.ink),
+                                    words: paint.bands.map { $0.map { paint.names[$0] } ?? "no data" }, dark: dark)
         }
 
         func showShapes(_ map: MKMapView) {
@@ -251,6 +277,9 @@ nonisolated final class ShapeRenderer: MKMultiPolygonRenderer {
             strokeColor = paper
             lineWidth = 4
             lineJoin = .round
+        case .seen:
+            strokeColor = ink
+            lineWidth = 2
         case .picked:
             strokeColor = ink
             lineWidth = 3
