@@ -1,0 +1,43 @@
+/* Only what rdx.css does not have: the three columns, the map and the list of fires. */
+[hidden] { display: none !important; }
+body { display: flex; flex-direction: column; height: 100dvh; margin: 0; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: 320px 1fr 360px; }
+#side, #detail { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 20px; overflow-y: auto; }
+#side { border-right: 1px solid var(--rdx-line); }
+#detail { border-left: 1px solid var(--rdx-line); }
+#intro { text-wrap: balance; }
+#fires { display: grid; gap: 4px; margin: 0 -10px; padding: 0; list-style: none; }
+#fires button { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; width: 100%; padding: 9px 12px; border: 1px solid transparent; border-radius: var(--rdx-radius); background: none; color: var(--rdx-text-strong); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+#fires button:hover { background: var(--rdx-hover); }
+#fires button[aria-pressed='true'] { border-color: var(--rdx-accent); background: var(--rdx-accent-bg); }
+#fires small { color: var(--rdx-text-muted); font-weight: 400; }
+#fires small:last-child { text-align: right; }
+
+#map-box { position: relative; min-width: 0; }
+#map { position: absolute; inset: 0; }
+#player { position: absolute; inset: auto 16px 32px; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; padding: 12px 16px; border: 1px solid var(--rdx-line); border-radius: var(--rdx-radius); background: var(--rdx-raised); }
+#player p { grid-column: 2; margin: 0; }
+#step { width: 100%; margin: 0; accent-color: var(--rdx-accent); }
+
+#detail h2 { margin: 0; }
+#detail h3 { margin: 8px 0 0; color: var(--rdx-text-strong); font-size: 15px; }
+#detail p { margin: 0; }
+.fact { padding: 12px 14px; border: 1px solid var(--rdx-line); border-radius: var(--rdx-radius); background: var(--rdx-raised); }
+.fact[data-chosen] { border-color: var(--rdx-accent-line); background: var(--rdx-accent-bg); }
+.fact strong { display: block; color: var(--rdx-text-strong); font-size: 18px; font-variant-numeric: tabular-nums; }
+.fact span { color: var(--rdx-text-muted); font-size: 13px; }
+.facts { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+footer { padding: 10px 20px; border-top: 1px solid var(--rdx-line); color: var(--rdx-text-muted); font-size: 13px; }
+
+@media (max-width: 1000px) {
+  body { height: auto; }
+  main { display: flex; flex-direction: column; }
+  #map-box { order: -1; height: 52dvh; flex: none; }
+  #side, #detail { overflow: visible; border: 0; border-top: 1px solid var(--rdx-line); }
+  #detail { order: -1; }
+  #fires { max-height: 340px; overflow-y: auto; }
+  #search { font-size: 16px; }
+}
+#years { flex-wrap: nowrap; }
+#years .rdx-choice { flex: 1; width: auto; justify-content: center; text-align: center; }

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fire ledger</title>
+<meta name="description" content="Wildfires around Los Angeles, with what every agency said about each one.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/maplibre-gl-6.23.1/maplibre-gl.css">
+<link rel="stylesheet" href="rdx.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="rdx">
+<header class="rdx-bar">
+  <h1 class="rdx-brand">Fire ledger</h1>
+  <nav class="rdx-nav"><button id="watch-demo" class="rdx-button rdx-button-main" type="button">Watch the demo</button><a href="https://github.com/RDX-Rajat-Savdekar/fire-ledger">How it works</a></nav>
+</header>
+<main>
+  <section id="side">
+    <h2 class="rdx-title" id="intro">Agencies disagree about the same fire. This keeps every answer.</h2>
+    <div class="rdx-field">
+      <label class="rdx-label" for="search">Find a fire</label>
+      <input class="rdx-input" id="search" type="search" placeholder="Name or county" autocomplete="off">
+    </div>
+    <div id="years" class="rdx-row" role="group" aria-label="Year"></div>
+    <p id="count" class="rdx-hint" role="status"></p>
+    <ul id="fires"></ul>
+  </section>
+  <section id="map-box"><div id="map" aria-label="Map of the fires"></div>
+    <div id="player" hidden>
+      <button id="play" class="rdx-button" type="button">Play</button>
+      <input id="step" type="range" min="0" value="0" aria-label="Time">
+      <p id="step-label"></p>
+    </div>
+  </section>
+  <section id="detail" aria-label="The chosen fire"></section>
+</main>
+<footer>
+  A copy from <span id="made"></span>, not a live map and not for safety decisions. In an emergency, follow your county.
+  Records: CAL FIRE, FRAP, NIFC and FIRIS. Map: OpenFreeMap, OpenStreetMap.
+</footer>
+<script type="module" src="site.js"></script>
+</body>
+</html>
