@@ -219,3 +219,7 @@ Choice: step from flight to flight with the time between them. Alternatives: a s
 ## Replay is one tab, apart from Now (status: proposed)
 Choice: weather and spread of January 2025 sit together under "Replay", with "Not live" on screen. Reason: five tabs is the limit, and an old map must
 never look like today's.
+
+## The public page is a dated snapshot (status: proposed)
+Choice: `fireledger.export_site` reads the running API once and writes 88 fires as files. Reports from people, devices and the live feed are left out. Alternatives: publish the API.
+Reason: a page that looks live but is late is dangerous, so it shows its date and says it is not for safety decisions. Change if: it becomes a running service; then ask CAL FIRE first.
